@@ -4,7 +4,7 @@ import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
 import { WorkspaceDemo } from '@/components/workspace-demo';
 import { WaitlistForm } from '@/components/waitlist-form';
-import capture from '@/assets/qawet-workspace.webp.asset.json';
+import capture from '@/assets/qawet-message-tasks.webp.asset.json';
 
 const description = 'Transformez vos messages kChat en tâches et retrouvez-les dans kSuite. Qawet, une extension Chrome indépendante, sans suivi.';
 export const Route = createFileRoute('/')({

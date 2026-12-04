@@ -21,7 +21,7 @@ export function WaitlistForm() {
   try {
    const result = await join({ data: parsed.data });
    setSuccess(result.success);
-   setMessage(result.success ? 'Merci ! Vous êtes sur la liste.' : 'L’inscription n’a pas abouti. Veuillez réessayer dans quelques instants.');
+   setMessage(result.success ? 'Merci ! Vous êtes sur la liste.' : 'unavailable' in result && result.unavailable ? 'Les inscriptions ne sont pas encore ouvertes. Revenez bientôt.' : 'L’inscription n’a pas abouti. Veuillez réessayer dans quelques instants.');
   } catch { setMessage('L’inscription n’a pas abouti. Vérifiez votre connexion et réessayez.'); }
   finally { setLoading(false); requestAnimationFrame(() => statusRef.current?.focus()); }
  }

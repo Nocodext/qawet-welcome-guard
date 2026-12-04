@@ -8,7 +8,7 @@ export const joinWaitlist = createServerFn({ method: 'POST' })
     // Honeypot: do not send bot submissions to Brevo, and do not expose detection.
     if (data.miel) return { success: true };
     const apiKey = process.env['BREVO_API_KEY'];
-    if (!apiKey) return { success: false };
+    if (!apiKey) return { success: false, unavailable: true };
     const request = getRequest();
     const origin = request.headers.get('origin');
     const ownOrigin = new URL(request.url).origin;
