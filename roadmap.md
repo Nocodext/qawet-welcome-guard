@@ -7,3 +7,6 @@
 - [x] Limitation anti-spam sur mesure approuvée et préparée.
 - [x] Intégrer la capture et examiner le visuel de marque supplémentaires reçus.
 - [x] Supprimer immédiatement BREVO_API_KEY à la demande de l’utilisateur ; laisser l’inscription déconnectée.
+- [x] Agrandir la capture du haut de page.
+- [x] Nommer chaque capture : « Tâches dans kChat » (haut de page) et « Conversations en tuiles » (carte + modale).
+- [x] Conversations en tuiles : aperçu = nouvelle capture ; clic sur la carte = modale avec fond assombri.
