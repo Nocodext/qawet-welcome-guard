@@ -14,13 +14,31 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      qawet_rate_limits: {
+        Row: {
+          attempts: number
+          key_hash: string
+          window_started: string
+        }
+        ComputedFields: never
+        Insert: {
+          attempts?: number
+          key_hash: string
+          window_started?: string
+        }
+        Update: {
+          attempts?: number
+          key_hash?: string
+          window_started?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
     }
     Functions: {
-      [_ in never]: never
+      qawet_take_slot: { Args: { p_key: string }; Returns: boolean }
     }
     Enums: {
       [_ in never]: never

@@ -1,23 +1,37 @@
-import { createFileRoute } from "@tanstack/react-router";
+import { createFileRoute, Link } from '@tanstack/react-router';
+import { ArrowRight, ArrowUpRight, Check, Chrome, GripVertical, ListTodo, LockKeyhole, MessageSquare, PanelsTopLeft, ShieldCheck, Sparkles, MousePointer2, Ban, CloudOff } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
+import { WorkspaceDemo } from '@/components/workspace-demo';
+import { WaitlistForm } from '@/components/waitlist-form';
+import capture from '@/assets/qawet-workspace.webp.asset.json';
 
-// The home route ships no og:image, so serve-time hosting can inject the
-// project's social preview (explicit og:image or latest screenshot).
-export const Route = createFileRoute("/")({
+const description = 'Transformez vos messages kChat en tâches et retrouvez-les dans kSuite. Qawet, une extension Chrome indépendante, sans suivi.';
+export const Route = createFileRoute('/')({
+  head: () => ({ meta: [
+    { title: 'Qawet : les tâches qui manquent à kChat, pour kSuite' },
+    { name: 'description', content: description },
+    { property: 'og:title', content: 'Qawet : les tâches qui manquent à kChat, pour kSuite' },
+    { property: 'og:description', content: description },
+    { property: 'og:type', content: 'website' },
+    { name: 'twitter:card', content: 'summary_large_image' },
+  ] }),
   component: Index,
 });
 
-// IMPORTANT: Replace this placeholder. See ./README.md for routing conventions.
 function Index() {
-  return (
-    <div
-      className="flex min-h-screen items-center justify-center"
-      style={{ backgroundColor: "#fcfbf8" }}
-    >
-      <img
-        data-lovable-blank-page-placeholder="REMOVE_THIS"
-        src="https://cdn.gpteng.co/blank-app-v1.svg"
-        alt="Your app will live here!"
-      />
-    </div>
-  );
+ return <><Header /><main id="contenu">
+  <section className="hero"><div className="container"><span className="eyebrow"><span className="eyebrow-dot" /> L’extension Chrome pour kSuite d’Infomaniak</span><h1>kChat n’a pas de liste de tâches.<br /><span className="gradient-text">Qawet l’ajoute.</span></h1><p className="hero-description">Transformez un message en tâche, retrouvez le message d’origine d’un clic, et gardez vos tâches à portée dans tout kSuite.</p><div className="hero-actions"><NotifyButton /><div className="install-wrap"><Button variant="outline" disabled className="cta" aria-describedby="chrome-coming"><Chrome />Installer sur Chrome</Button><small id="chrome-coming">Bientôt sur le Chrome Web Store</small></div></div><div className="hero-notes"><span><ShieldCheck /> Aucun suivi</span><span><LockKeyhole /> Vos données restent chez vous</span><span><Check /> Simplement dans kSuite</span></div><div className="browser"><div className="browser-top"><i /><i /><i /><span className="address"><LockKeyhole size={10} /> Un message. Une tâche. Le lien entre les deux.</span></div><img className="product-capture" src={capture.url} width="814" height="596" alt="Qawet dans kChat : des passages de messages soulignés et un panneau de tâches à droite." fetchPriority="high" /></div></div></section>
+  <div className="trust-strip"><div className="container trust-inner"><span><ListTodo /> Vos tâches, sans changer d’outil</span><span><MousePointer2 /> Du message à l’action</span><span><ShieldCheck /> Sans serveur pour vos tâches</span></div></div>
+  <section className="section"><div className="container"><div className="section-heading"><span className="kicker">Moins de copier-coller. Plus d’action.</span><h2>Du message à la tâche, <span className="gradient-text">et retour.</span></h2><p>Les échanges avancent. Les choses à faire ne se perdent plus.</p></div><WorkspaceDemo /><div className="steps"><div><span className="step-number">1</span><h3>Sélectionnez un texte<br />dans un message kChat</h3><p>Une demande, une idée, quelque chose à faire.</p></div><div><span className="step-number">2</span><h3>Il devient une tâche,<br />en un clic</h3><p>Pas de copier-coller. Le contexte est conservé.</p></div><div><span className="step-number">3</span><h3>Retrouvez le message d’origine</h3><p>Le passage reste souligné tant que la tâche est en cours.</p></div></div></div></section>
+  <section className="section features" id="fonctions"><div className="container"><div className="section-heading"><span className="kicker">Votre kSuite, avec ce qui lui manque</span><h2>De petits ajouts. <span className="gradient-text">Une vraie différence.</span></h2><p>Qawet complète vos habitudes. Il ne les remplace pas.</p></div><div className="feature-grid">
+   <article className="feature-card"><div className="feature-icon"><ListTodo size={20} /></div><h3>kTodos partout dans kSuite</h3><p>Le panneau Tâches n’existe que dans Mail et Calendar. Qawet l’ajoute dans la barre latérale de kSuite et en haut de kChat. Mêmes tâches, mêmes agendas.</p><div className="feature-visual"><div className="mini-task"><ListTodo />Mes tâches</div><ArrowRight size={18} className="text-muted-foreground" /><div className="mini-task"><Check />Dans kSuite</div></div></article>
+   <article className="feature-card"><div className="feature-icon"><MessageSquare size={20} /></div><h3>Message vers tâche</h3><p>Sélectionnez un passage, puis « Créer une tâche ». Le lien vers le message est conservé et les passages liés à une tâche en cours restent discrètement soulignés.</p><div className="feature-visual"><div className="mini-stack"><div className="mini-task"><span className="selected-text">Préparer la maquette pour vendredi</span></div><div className="mini-task"><ArrowUpRight />Retrouver le message d’origine</div></div></div></article>
+   <article className="feature-card"><div className="feature-icon"><GripVertical size={20} /></div><h3>Tâches et dossiers Mail réordonnables</h3><p>Glissez vos tâches et dossiers à la bonne place. Un séparateur bleu indique où la ligne se posera. Le même ordre dans kTodos, Mail et Calendar.</p><div className="feature-visual"><div className="mini-stack"><div className="mini-task"><GripVertical />Projet web</div><div className="reorder-line" /><div className="mini-task"><GripVertical />À traiter cette semaine</div></div></div></article>
+   <article className="feature-card"><div className="feature-icon"><PanelsTopLeft size={20} /></div><h3>Conversations en tuiles</h3><p>Un message direct dans une petite fenêtre flottante, par-dessus le canal que vous suivez. Répondez à un collègue sans perdre le fil de la conversation.</p><div className="feature-visual"><div className="mini-task"><div className="avatar">CM</div><span>Camille Martin<br /><span className="text-muted-foreground">On fait le point demain ?</span></span><MessageSquare size={18} /></div></div></article>
+  </div></div></section>
+  <section className="privacy-band" id="confidentialite"><div className="container privacy-layout"><div><span className="kicker">La confidentialité, sans détour</span><h2>Vos données<br />restent chez vous.</h2><p>Pas de serveur à nous pour vos tâches. L’extension ne parle qu’à kSuite, avec votre session déjà ouverte.</p><Link to="/confidentialite">Notre politique de confidentialité <ArrowUpRight size={15} /></Link></div><div className="privacy-points"><div className="privacy-point"><CloudOff /><div><strong>Pas d’intermédiaire pour vos données</strong><small>Vos messages et vos tâches restent dans kSuite.</small></div></div><div className="privacy-point"><Ban /><div><strong>Aucun suivi. Aucune publicité. Aucune revente.</strong><small>Votre travail n’est pas un produit.</small></div></div><div className="privacy-point"><ShieldCheck /><div><strong>Vos réglages vous suivent</strong><small>Les réglages et les liens tâche-message suivent votre compte de navigateur.</small></div></div></div></div></section>
+  <section className="section"><div className="container"><div className="section-heading"><span className="kicker">Et pour la suite ?</span><h2>Bientôt : Qawet Premium <Sparkles size={23} className="inline text-warm" /></h2></div><div className="premium-lines"><span><Check />Tâches partagées avec l’équipe</span><span><Check />Rappels avant échéance</span><span><Check />Vue unifiée des mentions et tâches</span></div><p className="premium-note">En préparation. <a href="mailto:contact@qawet.com">Dites-nous ce qui vous serait utile. <ArrowUpRight size={12} className="inline" /></a></p></div></section>
+  <section className="waitlist" id="restez-informe"><div className="container"><span className="kicker">Restez informé</span><h2>Soyez prévenu de la sortie.</h2><p>Un e-mail à la publication, puis seulement quand il y a du nouveau.<br />Pas de spam.</p><WaitlistForm /></div></section>
+ </main><Footer /></>;
 }

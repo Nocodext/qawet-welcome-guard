@@ -6,3 +6,4 @@
 - [ ] Captures et animation officielles : attend les fichiers de l’utilisateur.
 - [ ] Limitation anti-spam : attend le choix de l’utilisateur.
 - [ ] Inscription réelle Brevo : attend BREVO_API_KEY.
+- [ ] Intégrer la capture et examiner le visuel de marque supplémentaires reçus.

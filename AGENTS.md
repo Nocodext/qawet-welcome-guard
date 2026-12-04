@@ -28,3 +28,9 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Application rules
+- Keep Qawet's single-page marketing sections on the index with hash navigation and the privacy policy on its own route, so the requested one-page experience remains intact.
+- Keep waitlist validation and Brevo payload rules in a browser-safe module; call Brevo only from a server function, so secrets never enter the browser.
+- Rate-limit public waitlist submissions atomically through a service-role-only database function using keyed IP hashes, so limits survive stateless server instances without storing raw addresses.
+- Uploaded product imagery must remove third-party brand marks; mark recreated previews as illustrative, so they cannot be mistaken for official captures.
