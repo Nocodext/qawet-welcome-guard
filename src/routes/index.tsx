@@ -19,7 +19,7 @@ import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
 import { WorkspaceDemo } from '@/components/workspace-demo';
 import { WaitlistForm } from '@/components/waitlist-form';
-import capture from '@/assets/qawet-message-tasks-full.webp.asset.json';
+import capture from '@/assets/qawet-message-tasks-full.webp';
 
 const description = 'Qawet ajoute à kSuite les Power Features qui lui manquent : tâches liées aux messages, conversations en tuiles et organisation sur mesure.';
 const title = 'Qawet — Les Power Features qui manquent à kSuite';
@@ -75,7 +75,7 @@ function Index() {
               <div className="browser capture-frame">
                 <img
                   className="product-capture"
-                  src={capture.url}
+                  src={capture}
                   width="1400"
                   height="1140"
                   alt="Capture « Tâches dans kChat » : un message kChat transformé en tâche dans le panneau de droite."

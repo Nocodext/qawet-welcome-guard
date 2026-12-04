@@ -1,7 +1,7 @@
 import { Maximize2, PanelsTopLeft } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
-import card from '@/assets/qawet-conversations-tuiles-card.webp.asset.json';
-import full from '@/assets/qawet-conversations-tuiles-full.webp.asset.json';
+import card from '@/assets/qawet-conversations-tuiles-card.webp';
+import full from '@/assets/qawet-conversations-tuiles-full.webp';
 
 const NAME = 'Conversations en tuiles';
 
@@ -16,7 +16,7 @@ export function TuilesCard() {
         </div>
         <DialogTrigger asChild>
           <button type="button" className="tuiles-figure" aria-label={`Agrandir la capture « ${NAME} »`}>
-            <img src={card.url} width="1072" height="535" alt={`Capture « ${NAME} » : deux fenêtres de messages directs flottantes au-dessus du canal que vous suivez.`} loading="lazy" />
+            <img src={card} width="1072" height="535" alt={`Capture « ${NAME} » : deux fenêtres de messages directs flottantes au-dessus du canal que vous suivez.`} loading="lazy" />
             <span className="tuiles-caption">Aperçu illustratif — {NAME} <Maximize2 size={11} /></span>
           </button>
         </DialogTrigger>
@@ -26,7 +26,7 @@ export function TuilesCard() {
           <DialogTitle>{NAME}</DialogTitle>
           <DialogDescription>Capture complète : le canal suivi, avec deux messages directs ouverts en petites fenêtres.</DialogDescription>
         </div>
-        <img src={full.url} width="1067" height="1177" alt={`Capture complète « ${NAME} » : le canal de discussion avec deux fenêtres de messages directs flottantes.`} />
+        <img src={full} width="1067" height="1177" alt={`Capture complète « ${NAME} » : le canal de discussion avec deux fenêtres de messages directs flottantes.`} />
       </DialogContent>
     </Dialog>
   );
