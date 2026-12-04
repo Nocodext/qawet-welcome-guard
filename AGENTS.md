@@ -34,3 +34,5 @@ use the editor.
 - Keep waitlist validation and Brevo payload rules in a browser-safe module; call Brevo only from a server function, so secrets never enter the browser.
 - Rate-limit public waitlist submissions atomically through a service-role-only database function using keyed IP hashes, so limits survive stateless server instances without storing raw addresses.
 - Uploaded product imagery must remove third-party brand marks; mark recreated previews as illustrative, so they cannot be mistaken for official captures.
+- Import images directly from `src/assets` (for example `import logo from '@/assets/qawet-logo.png'`) and use the imported value as `src`. Never import the `*.asset.json` pointer files and never reference `/__l5e/` URLs: the site is also deployed on Netlify, where those paths do not exist and the images would be missing from the build.
+- Netlify deployment is configured in `netlify.toml` (publish directory `dist`, produced by Nitro's `netlify` preset). Keep `src/server.ts` and the `vite.config.ts` entry as they are, and read the visitor IP from `cf-connecting-ip`, then `x-nf-client-connection-ip`, then `x-forwarded-for`.

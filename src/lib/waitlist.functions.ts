@@ -14,7 +14,8 @@ export const joinWaitlist = createServerFn({ method: 'POST' })
     const ownOrigin = new URL(request.url).origin;
     if (origin && origin !== ownOrigin && origin !== 'https://qawet.com' && origin !== 'https://www.qawet.com' && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return { success: false };
     // The edge-provided IP is never stored; a keyed daily hash is retained for one hour.
-    const ip = request.headers.get('cf-connecting-ip') ?? 'local-preview';
+    // Cloudflare (hébergement Lovable) puis Netlify, puis premier maillon de x-forwarded-for
+    const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-nf-client-connection-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local-preview';
     const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${apiKey}:${ip}:${new Date().toISOString().slice(0, 10)}`));
     const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
     const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
