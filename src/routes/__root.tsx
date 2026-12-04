@@ -82,7 +82,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
       { title: "Qawet — by nocodext.studio" },
-      { name: "description", content: "Les tâches qui manquent à kChat, pour kSuite d'Infomaniak." },
+      { name: "description", content: "Qawet ajoute à kSuite les Power Features qui lui manquent." },
       { name: "author", content: "nocodext.studio" },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
