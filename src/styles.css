@@ -51,7 +51,7 @@ h1 { font-size:58px; line-height:1.15; font-weight:700; margin:24px auto 20px; m
 .product-capture { display:block; width:100%; height:auto; }
 .hero .browser { max-width:980px; }
 .capture-name { font-size:9px; color:var(--muted-foreground); margin-left:auto; white-space:nowrap; }
-.feature-card--tuiles { grid-column:span 2; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,430px); gap:30px; align-items:center; }
+.feature-card--tuiles { display:flex; flex-direction:column; gap:22px; min-width:0; }
 .feature-card--tuiles .feature-body { min-width:0; }
 .tuiles-figure { display:block; width:100%; min-width:0; margin:0; padding:0; text-align:left; background:none; border:0; cursor:zoom-in; border-radius:6px; }
 .tuiles-figure img { display:block; width:100%; height:auto; border:1px solid var(--border); border-radius:6px; background:var(--background); }
@@ -61,4 +61,4 @@ h1 { font-size:58px; line-height:1.15; font-weight:700; margin:24px auto 20px; m
 .tuiles-modal { max-width:min(1080px,94vw); padding:16px; gap:0; }
 .tuiles-modal-head { padding-right:26px; }
 .tuiles-modal img { display:block; width:auto; height:auto; max-height:74vh; max-width:100%; margin:12px auto 0; border:1px solid var(--border); border-radius:6px; }
-@media(max-width:800px) { .feature-card--tuiles { grid-column:auto; grid-template-columns:1fr; gap:22px; }.tuiles-modal img { max-height:62vh; } }
+@media(max-width:800px) { .tuiles-modal img { max-height:62vh; } }
