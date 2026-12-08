@@ -11,3 +11,8 @@
 - [x] Nommer chaque capture : « Tâches dans kChat » (haut de page) et « Conversations en tuiles » (carte + modale).
 - [x] Conversations en tuiles : aperçu = nouvelle capture ; clic sur la carte = modale avec fond assombri.
 - [x] Refonte « Raycast lumineux » : accroche Power Features, section tâches dédiée, suppression des barres de navigateur et finition premium.
+
+- [x] Nouveau titre storytelling et installation Web Store avec bouton Chrome/Brave.
+- [x] Page /privacy et anciens liens préservés.
+- [x] Formulaire recentré sur les nouveautés, sans réactiver Brevo.
+- [x] Vérifier les liens, les deux navigateurs et le rendu mobile.

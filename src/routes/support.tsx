@@ -31,7 +31,7 @@ function Support() {
   <h3>Je veux masquer ou désactiver une fonction</h3>
   <p>Cliquez sur le logo Qawet dans la barre latérale de kSuite, onglet kChat : l’interrupteur « kTodos by Qawet » désactive toute la fonction, et « Messages liés à une tâche » permet de masquer le soulignement dans kChat.</p>
   <h3>Où sont mes données ?</h3>
-  <p>Vos tâches restent dans kSuite, chez Infomaniak. Les réglages et les liens entre tâches et messages sont conservés avec votre compte de navigateur. Qawet n’envoie rien à un serveur qui lui est propre. Détails dans la <Link to="/confidentialite">politique de confidentialité</Link>.</p>
+  <p>Vos tâches restent dans kSuite, chez Infomaniak. Les réglages et les liens entre tâches et messages sont conservés avec votre compte de navigateur. Qawet n’envoie rien à un serveur qui lui est propre. Détails dans la <Link to="/privacy">politique de confidentialité</Link>.</p>
   <h3>Comment désinstaller Qawet ?</h3>
   <p>Ouvrez la page des extensions de votre navigateur et supprimez Qawet. Vos tâches restent dans kSuite.</p>
 
@@ -54,7 +54,7 @@ function Support() {
    <h3>I want to hide or turn off a feature</h3>
    <p>Click the Qawet logo in the kSuite sidebar, kChat tab: the “kTodos by Qawet” switch turns the whole feature off, and “Messages liés à une tâche” hides the underlining in kChat.</p>
    <h3>Where is my data?</h3>
-   <p>Your tasks stay in kSuite, with Infomaniak. Settings and task-message links follow your browser account. Qawet sends nothing to a server of its own. See the <Link to="/confidentialite">privacy policy</Link> for details.</p>
+   <p>Your tasks stay in kSuite, with Infomaniak. Settings and task-message links follow your browser account. Qawet sends nothing to a server of its own. See the <Link to="/privacy">privacy policy</Link> for details.</p>
    <h3>How do I uninstall Qawet?</h3>
    <p>Open your browser’s extensions page and remove Qawet. Your tasks stay in kSuite.</p>
    <h2>Reporting a problem</h2>

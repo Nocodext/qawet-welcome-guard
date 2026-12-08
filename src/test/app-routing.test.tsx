@@ -14,4 +14,12 @@ describe("App routing", () => {
 
     expect(matches.at(-1)?.routeId).not.toBe(rootRouteId);
   });
+  it("matches the dedicated /privacy page", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes('/privacy').at(-1)?.routeId).toBe('/privacy');
+  });
+  it("keeps the Chrome Web Store support URL available", () => {
+    const router = createRouter({ routeTree, context: { queryClient: new QueryClient() } });
+    expect(router.matchRoutes('/support').at(-1)?.routeId).toBe('/support');
+  });
 });

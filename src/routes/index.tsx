@@ -4,7 +4,6 @@ import {
   ArrowUpRight,
   Ban,
   Check,
-  Chrome,
   CloudOff,
   GripVertical,
   ListTodo,
@@ -19,10 +18,11 @@ import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
 import { WorkspaceDemo } from '@/components/workspace-demo';
 import { WaitlistForm } from '@/components/waitlist-form';
+import { InstallButton } from '@/components/install-button';
 import capture from '@/assets/qawet-message-tasks-full.webp';
 
-const description = 'Qawet ajoute à kSuite les Power Features qui lui manquent : tâches liées aux messages, conversations en tuiles et organisation sur mesure.';
-const title = 'Qawet — Les Power Features qui manquent à kSuite';
+const description = 'Qawet, c’est kSuite avec des superpouvoirs : tâches liées aux messages, conversations en tuiles et organisation sur mesure. Disponible sur le Chrome Web Store.';
+const title = 'Qawet — kSuite avec des superpouvoirs';
 
 export const Route = createFileRoute('/')({
   head: () => ({
@@ -50,21 +50,18 @@ function Index() {
               L’extension Chrome qui complète kSuite
             </span>
             <h1>
-              Qawet ajoute à kSuite <span className="gradient-text">les Power Features</span> qui lui manquent.
+              Qawet, c’est kSuite<br />avec <span className="gradient-text">des superpouvoirs.</span>
             </h1>
             <p className="hero-description">
               Tâches liées à vos messages, conversations en tuiles et organisation sur mesure : des ajouts utiles,
               directement intégrés à votre espace de travail.
             </p>
             <div className="hero-actions">
-              <NotifyButton />
               <div className="install-wrap">
-                <Button variant="outline" disabled className="cta" aria-describedby="chrome-coming">
-                  <Chrome />
-                  Installer sur Chrome
-                </Button>
-                <small id="chrome-coming">Bientôt sur le Chrome Web Store</small>
+                <InstallButton />
+                <small>Disponible sur le Chrome Web Store</small>
               </div>
+              <NotifyButton />
             </div>
             <div className="hero-notes">
               <span><ShieldCheck /> Aucun suivi</span>
@@ -169,13 +166,13 @@ function Index() {
           </div>
         </section>
 
-        <section className="privacy-band" id="confidentialite">
+        <section className="privacy-band">
           <div className="container privacy-layout">
             <div>
               <span className="kicker">La confidentialité, sans détour</span>
               <h2>Vos données<br />restent chez vous.</h2>
               <p>Pas de serveur à nous pour vos tâches. L’extension ne parle qu’à kSuite, avec votre session déjà ouverte.</p>
-              <Link to="/confidentialite">Notre politique de confidentialité <ArrowUpRight size={15} /></Link>
+              <Link to="/privacy">Notre politique de confidentialité <ArrowUpRight size={15} /></Link>
             </div>
             <div className="privacy-points">
               <div className="privacy-point"><CloudOff /><div><strong>Pas d’intermédiaire pour vos données</strong><small>Vos messages et vos tâches restent dans kSuite.</small></div></div>
@@ -202,9 +199,9 @@ function Index() {
 
         <section className="waitlist" id="restez-informe">
           <div className="container">
-            <span className="kicker">Restez informé</span>
-            <h2>Soyez prévenu de la sortie.</h2>
-            <p>Un e-mail à la publication, puis seulement quand il y a du nouveau.<br />Pas de spam.</p>
+            <span className="kicker">La suite de Qawet</span>
+            <h2>De nouveaux superpouvoirs, dans votre boîte mail.</h2>
+            <p>Nouvelles fonctionnalités, évolutions et nouvelles de Qawet Premium.<br />Seulement quand il y a du nouveau. Pas de spam.</p>
             <WaitlistForm />
           </div>
         </section>

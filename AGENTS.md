@@ -30,10 +30,12 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Application rules
-- Keep Qawet's single-page marketing sections on the index with hash navigation and the privacy policy on its own route, so the requested one-page experience remains intact.
+- Keep marketing sections on the index with hash navigation, use /privacy for the privacy page, and redirect /confidentialite permanently to /privacy to preserve existing public links.
 - Keep waitlist validation and Brevo payload rules in a browser-safe module; call Brevo only from a server function, so secrets never enter the browser.
 - Rate-limit public waitlist submissions atomically through a service-role-only database function using keyed IP hashes, so limits survive stateless server instances without storing raw addresses.
 - Uploaded product imagery must remove third-party brand marks; mark recreated previews as illustrative, so they cannot be mistaken for official captures.
 - Import images directly from `src/assets` (for example `import logo from '@/assets/qawet-logo.png'`) and use the imported value as `src`. Never import the `*.asset.json` pointer files and never reference `/__l5e/` URLs: the site is also deployed on Netlify, where those paths do not exist and the images would be missing from the build.
 - Keep the public `/support` route (support page) live and linked from the footer: its URL is declared as the support URL in the Chrome Web Store listing and must always answer 200. Contact address: `contact@qawet.com`.
 - Netlify deployment is configured in `netlify.toml` (publish directory `dist`, produced by Nitro's `netlify` preset). Keep `src/server.ts` and the `vite.config.ts` entry as they are, and read the visitor IP from `cf-connecting-ip`, then `x-nf-client-connection-ip`, then `x-forwarded-for`.
+
+- Share the installation URL and browser detection in a browser-safe module; detect Brave asynchronously after hydration, so its Chrome-like user agent does not produce the wrong installation label.

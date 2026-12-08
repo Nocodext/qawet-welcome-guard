@@ -50,6 +50,9 @@
   --title-gradient: linear-gradient(105deg, var(--warm) 0%, oklch(.61 .18 20) 32%, var(--primary) 100%);
   --soft-shadow: 0 18px 65px oklch(.28 .03 265 / .09);
   --browser-shadow: 0 32px 90px oklch(.28 .03 265 / .14), 0 3px 12px oklch(.28 .03 265 / .05);
+  --install-surface: linear-gradient(180deg, var(--night), var(--night-deep));
+  --install-shadow: 0 2px 3px color-mix(in oklab, var(--night) 16%, transparent), 0 8px 22px color-mix(in oklab, var(--night) 18%, transparent), inset 0 1px 0 color-mix(in oklab, var(--night-foreground) 16%, transparent);
+  --install-shadow-hover: 0 5px 8px color-mix(in oklab, var(--night) 12%, transparent), 0 12px 28px color-mix(in oklab, var(--night) 24%, transparent), inset 0 1px 0 color-mix(in oklab, var(--night-foreground) 24%, transparent);
 }
 
 * { box-sizing: border-box; border-color: var(--border); }
@@ -88,6 +91,16 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .nav-links > .nav-item:hover { color: var(--foreground); }
 .cta { min-height: 46px; padding-inline: 21px; border-radius: 12px; font-weight: 600; box-shadow: 0 7px 20px oklch(.52 .19 254 / .17); transition: transform .2s ease, box-shadow .2s ease, background .2s ease; }
 .cta:hover { transform: translateY(-1px); box-shadow: 0 10px 26px oklch(.52 .19 254 / .22); }
+.install-button { min-height: 50px; gap: 12px; padding: 6px 18px 6px 8px; border: 1px solid var(--night-deep); border-radius: 12px; background: var(--install-surface); color: var(--night-foreground); box-shadow: var(--install-shadow); font-weight: 600; font-size: 14px; transition: transform .2s ease, box-shadow .2s ease; }
+.install-button:hover { background: var(--install-surface); color: var(--night-foreground); transform: translateY(-2px); box-shadow: var(--install-shadow-hover); }
+.install-icon { display: grid; place-items: center; flex-shrink: 0; width: 34px; height: 34px; border-radius: 8px; background: color-mix(in oklab, var(--night-foreground) 9%, transparent); border: 1px solid color-mix(in oklab, var(--night-foreground) 12%, transparent); }
+.install-icon svg { width: 20px; height: 20px; }
+.install-arrow { width: 16px; height: 16px; opacity: .65; margin-left: 6px; }
+.install-button--compact { min-height: 42px; gap: 8px; padding: 5px 12px 5px 6px; font-size: 12px; }
+.install-button--compact .install-icon { width: 28px; height: 28px; }
+.install-button--compact .install-icon svg { width: 17px; height: 17px; }
+.updates-button { min-height: 50px; box-shadow: none; background: color-mix(in oklab, var(--background) 85%, transparent); }
+.signup-availability { margin-top: 22px; font-size: 12px; }
 
 .hero {
   position: relative;
@@ -113,7 +126,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.06; font-weight: 650; letter-spacing: -.045em; }
 .gradient-text { background: var(--title-gradient); color: transparent; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-description { max-width: 690px; margin: auto; font-size: 18px; line-height: 1.7; color: var(--muted-foreground); }
-.hero-actions { display: flex; justify-content: center; gap: 13px; margin-top: 32px; }
+.hero-actions { display: flex; justify-content: center; align-items: flex-start; gap: 13px; margin-top: 32px; }
 .install-wrap { display: flex; flex-direction: column; gap: 7px; }
 .install-wrap small { font-size: 10px; color: var(--muted-foreground); }
 .hero-notes { display: flex; justify-content: center; gap: 25px; margin: 25px 0 0; font-size: 11px; color: var(--muted-foreground); }
@@ -267,6 +280,9 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .hero-description { font-size: 15px; }
   .hero-actions { flex-direction: column; align-items: center; }
   .hero-actions .cta { width: 265px; }
+  .hero-actions .install-button { width: 285px; }
+  .nav-links .install-button--compact { gap: 7px; padding: 5px 9px 5px 5px; font-size: 11px; }
+  .nav-links .install-arrow { display: none; }
   .hero-notes { flex-wrap: wrap; gap: 12px 16px; font-size: 10px; }
   .capture-wrap { margin-top: 36px; }
   .browser { border-radius: 13px; }
