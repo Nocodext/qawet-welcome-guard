@@ -222,10 +222,22 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .task-motion { margin: 0; }
 .task-motion .browser-caption { margin-top: 16px; }
 .task-motion video { display: block; width: 100%; height: auto; border-radius: 20px; box-shadow: var(--browser-shadow); background: var(--background); }
-.motion-video { position: relative; }
-.motion-pause { position: absolute; right: 12px; bottom: 12px; display: grid; place-items: center; width: 30px; height: 30px; border: 0; border-radius: 9px; background: color-mix(in oklab, var(--night) 78%, transparent); color: var(--night-foreground); cursor: pointer; opacity: .55; transition: opacity .2s ease; }
-.motion-video:hover .motion-pause, .motion-pause:focus-visible { opacity: 1; }
-.motion-pause:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.motion-video { position: relative; overflow: hidden; border-radius: 20px; }
+.motion-video video { cursor: pointer; }
+/* Contrôle lecture / pause : rond sombre au centre, visible en pause, effacé pendant la lecture (clic sur la vidéo = pause) */
+.motion-toggle { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 64px; height: 64px; padding: 0; border: 0; border-radius: 50%; background: color-mix(in oklab, #0b0d14 72%, transparent); color: #fff; cursor: pointer; opacity: 0; pointer-events: none; backdrop-filter: blur(6px); box-shadow: 0 6px 22px rgb(0 0 0 / .28); transition: opacity .2s ease, transform .2s ease; }
+.motion-toggle[data-paused] { opacity: 1; pointer-events: auto; }
+.motion-toggle[data-paused]:hover { transform: scale(1.06); }
+.motion-toggle:focus-visible { opacity: 1; pointer-events: auto; outline: 2px solid var(--ring); outline-offset: 3px; }
+.tmux-cards { display: grid; grid-template-columns: minmax(0, 1.51fr) minmax(0, 2.39fr); gap: 28px; max-width: 1200px; margin: 0 auto; align-items: start; }
+.tmux-card { margin: 0; }
+.tmux-card .motion-video { box-shadow: var(--browser-shadow); background: var(--background); }
+.tmux-card video { display: block; width: 100%; height: auto; }
+.tmux-card figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 4px 0; }
+.tmux-card-mode { font-size: 10px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+.tmux-card figcaption strong { font-size: 18px; letter-spacing: -.015em; }
+.tmux-card figcaption p { margin: 0; font-size: 14px; line-height: 1.65; color: var(--muted-foreground); }
+.tmux-card-tag { margin-top: 6px; padding: 4px 8px; border: 1px solid color-mix(in oklab, var(--warm) 20%, var(--border)); border-radius: 999px; background: var(--warm-soft); font-size: 11px; color: var(--muted-foreground); }
 .capture-wrap--narrow { max-width: 920px; }
 .zoom-modal { max-width: min(1280px, 96vw); padding: 18px; gap: 0; border-radius: 20px; }
 .zoom-modal-head { padding-right: 26px; }
@@ -347,6 +359,8 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .step-number { grid-row: span 2; }
   .feature-grid { grid-template-columns: 1fr; }
   .task-compare { grid-template-columns: 1fr; }
+  .tmux-cards { grid-template-columns: 1fr; gap: 36px; }
+  .motion-toggle { width: 52px; height: 52px; }
   .feature-card { padding: 23px; border-radius: 17px; }
   .feature-card:hover { transform: none; }
   .feature-visual { height: 120px; }

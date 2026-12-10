@@ -16,7 +16,7 @@ import {
 import { ZoomImage } from '@/components/zoom-image';
 import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
-import { TaskMotion } from '@/components/task-motion';
+import { TaskMotion, TmuxMotion } from '@/components/task-motion';
 import { WaitlistForm } from '@/components/waitlist-form';
 import { InstallButton } from '@/components/install-button';
 import mosaic from '@/assets/qawet-mosaique.webp';
@@ -139,6 +139,34 @@ function Index() {
                 <span className="step-number">3</span>
                 <h3>Retrouvez le message d’origine</h3>
                 <p>Le passage reste souligné tant que la tâche est en cours.</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section className="section task-feature tmux-feature" id="tmux">
+          <div className="container">
+            <div className="section-heading">
+              <span className="kicker">Power Feature 04 · Grille tmux</span>
+              <h2>Toute votre kSuite<br /><span className="gradient-text">dans un seul onglet.</span></h2>
+              <p>kChat, Mail, Calendar et kDrive côte à côte. Réorganisez les vues par glisser-déposer, fermez celles dont vous n’avez pas besoin : les autres prennent la place.</p>
+            </div>
+            <TmuxMotion />
+            <div className="steps">
+              <div>
+                <span className="step-number">1</span>
+                <h3>Activez tmux<br />en un clic</h3>
+                <p>Les quatre apps s’ouvrent en grille, dans un seul onglet.</p>
+              </div>
+              <div>
+                <span className="step-number">2</span>
+                <h3>Glissez une vue<br />sur une autre</h3>
+                <p>Les deux vues échangent leur place. La disposition est mémorisée.</p>
+              </div>
+              <div>
+                <span className="step-number">3</span>
+                <h3>Fermez, ou revenez<br />à kSuite</h3>
+                <p>Les vues restantes occupent l’espace libéré. Un clic suffit pour quitter le mode tmux.</p>
               </div>
             </div>
           </div>
