@@ -45,17 +45,15 @@ function Index() {
       <main id="contenu">
         <section className="hero">
           <div className="container hero-inner">
-            <span className="eyebrow">
-              <span className="eyebrow-dot" />
-              L’extension Chrome qui complète kSuite
-            </span>
             <h1>
               Qawet, c’est kSuite<br />avec <span className="gradient-text">des superpouvoirs.</span>
             </h1>
-            <p className="hero-description">
-              Tâches liées à vos messages, conversations en tuiles et organisation sur mesure : des ajouts utiles,
-              directement intégrés à votre espace de travail.
-            </p>
+            <p className="hero-description">L’extension Chrome qui complète kSuite :</p>
+            <ul className="hero-list">
+              <li><Check aria-hidden="true" /> Tâches liées à vos messages</li>
+              <li><Check aria-hidden="true" /> Conversations en tuiles</li>
+              <li><Check aria-hidden="true" /> Organisation sur mesure</li>
+            </ul>
             <div className="hero-actions">
               <div className="install-wrap">
                 <InstallButton />
@@ -124,7 +122,7 @@ function Index() {
           <div className="container">
             <div className="section-heading">
               <span className="kicker">Les autres Power Features</span>
-              <h2>De petits ajouts. <span className="gradient-text">Une vraie différence.</span></h2>
+              <h2>Des ajouts <span className="gradient-text">qui font la différence.</span></h2>
               <p>Qawet complète vos habitudes dans kSuite. Il ne vous demande pas de les changer.</p>
             </div>
             <div className="feature-grid">

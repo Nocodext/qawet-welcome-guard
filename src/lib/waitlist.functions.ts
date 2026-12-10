@@ -3,7 +3,7 @@ import { getRequest } from '@tanstack/react-start/server';
 import { brevoContact, brevoSucceeded, waitlistSchema } from './waitlist';
 
 export const joinWaitlist = createServerFn({ method: 'POST' })
-  .inputValidator((input: unknown) => waitlistSchema.parse(input))
+  .validator((input: unknown) => waitlistSchema.parse(input))
   .handler(async ({ data }) => {
     // Honeypot: do not send bot submissions to Brevo, and do not expose detection.
     if (data.miel) return { success: true };

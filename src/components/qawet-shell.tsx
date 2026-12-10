@@ -5,7 +5,7 @@ import { Button } from '@/components/ui/button';
 import { InstallButton } from '@/components/install-button';
 
 export function Brand() {
-  return <Link to="/" className="brand" aria-label="Qawet, accueil"><img src={logo} width="43" height="43" alt="" /><span className="wordmark">Qawet</span><span className="signature">by nocod<span className="signature-ext">ext</span>.studio</span></Link>;
+  return <div className="brand"><Link to="/" className="brand-link" aria-label="Qawet, accueil"><img src={logo} width="43" height="43" alt="" /><span className="wordmark">Qawet</span></Link><a className="signature" href="https://nocodext.studio" target="_blank" rel="noopener noreferrer">by nocod<span className="signature-ext">ext</span>.studio</a></div>;
 }
 export function Header() {
   return <><a href="#contenu" className="skip-link">Aller au contenu</a><header className="container site-nav"><Brand /><nav className="nav-links" aria-label="Navigation principale"><Link className="nav-item" to="/" hash="fonctions">Fonctions</Link><Link className="nav-item" to="/privacy">Confidentialité</Link><InstallButton compact /></nav></header></>;
