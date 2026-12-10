@@ -13,15 +13,17 @@ import {
   ShieldCheck,
   Sparkles,
 } from 'lucide-react';
-import { TuilesCard } from '@/components/tuiles-card';
+import { ZoomImage } from '@/components/zoom-image';
 import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
-import { WorkspaceDemo } from '@/components/workspace-demo';
+import { TaskMotion } from '@/components/task-motion';
 import { WaitlistForm } from '@/components/waitlist-form';
 import { InstallButton } from '@/components/install-button';
-import capture from '@/assets/qawet-message-tasks-full.webp';
+import mosaic from '@/assets/qawet-mosaique.webp';
+import tuilesCard from '@/assets/qawet-conversations-tuiles-card.webp';
+import tuilesFull from '@/assets/qawet-conversations-tuiles-full.webp';
 
-const description = 'Qawet, c’est kSuite avec des superpouvoirs : tâches liées aux messages, conversations en tuiles et organisation sur mesure. Disponible sur le Chrome Web Store.';
+const description = 'Qawet, c’est kSuite avec des superpouvoirs : kChat message → kTodos, conversations en tuiles et organisation sur mesure. Disponible sur le Chrome Web Store.';
 const title = 'Qawet — kSuite avec des superpouvoirs';
 
 export const Route = createFileRoute('/')({
@@ -43,16 +45,17 @@ function Index() {
     <>
       <Header />
       <main id="contenu">
-        <section className="hero">
+        <section className="hero" id="accueil">
           <div className="container hero-inner">
             <h1>
               Qawet, c’est kSuite<br />avec <span className="gradient-text">des superpouvoirs.</span>
             </h1>
             <p className="hero-description">L’extension Chrome qui complète kSuite :</p>
             <ul className="hero-list">
-              <li><Check aria-hidden="true" /> Tâches liées à vos messages</li>
+              <li><Check aria-hidden="true" /> kChat message → kTodos</li>
               <li><Check aria-hidden="true" /> Conversations en tuiles</li>
               <li><Check aria-hidden="true" /> Organisation sur mesure</li>
+              <li><Check aria-hidden="true" /> Vos apps kSuite en mosaïque</li>
             </ul>
             <div className="hero-actions">
               <div className="install-wrap">
@@ -66,38 +69,61 @@ function Index() {
               <span><LockKeyhole /> Vos données restent chez vous</span>
               <span><Check /> Simplement dans kSuite</span>
             </div>
-            <div className="capture-wrap">
-              <div className="browser capture-frame">
-                <img
-                  className="product-capture"
-                  src={capture}
-                  width="1400"
-                  height="1140"
-                  alt="Capture « Tâches dans kChat » : un message kChat transformé en tâche dans le panneau de droite."
-                  fetchPriority="high"
-                />
-              </div>
-              <p className="browser-caption"><span>Aperçu illustratif</span> Capture « Tâches dans kChat »</p>
-            </div>
           </div>
         </section>
 
-        <div className="trust-strip">
+        <div className="trust-strip" id="atouts">
           <div className="container trust-inner">
-            <span><ListTodo /> Tâches liées à vos messages</span>
+            <span><ListTodo /> kChat message → kTodos</span>
             <span><MessageSquare /> Conversations en tuiles</span>
             <span><MousePointer2 /> Organisation sur mesure</span>
           </div>
         </div>
 
+        <section className="section mosaic-section" id="mosaique">
+          <div className="container">
+            <div className="section-heading">
+              <span className="kicker">Power Feature 01 · Mosaïque kSuite</span>
+              <h2>Toutes vos apps kSuite,<br /><span className="gradient-text">dans un seul onglet.</span></h2>
+              <p>kChat, Mail, Calendar et kDrive côte à côte, dans une même fenêtre. Plus besoin de jongler entre les onglets.</p>
+            </div>
+            <div className="capture-wrap">
+              <ZoomImage title="Mosaïque kSuite" description="kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur." fullSrc={mosaic} fullWidth={1800} fullHeight={1326} fullAlt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur.">
+                <div className="browser capture-frame">
+                  <img className="product-capture" src={mosaic} width="1800" height="1326" loading="lazy" alt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur." />
+                </div>
+              </ZoomImage>
+              <p className="browser-caption"><span>Aperçu illustratif</span> Capture « Mosaïque kSuite »</p>
+            </div>
+          </div>
+        </section>
+
+        <section className="section tuiles-section" id="tuiles">
+          <div className="container">
+            <div className="section-heading">
+              <span className="kicker">Power Feature 02 · Conversations en tuiles</span>
+              <h2>Répondez sans quitter<br /><span className="gradient-text">la conversation en cours.</span></h2>
+              <p>Un message direct s’ouvre dans une petite fenêtre flottante, par-dessus le canal que vous suivez. Répondez à un collègue sans perdre le fil.</p>
+            </div>
+            <div className="capture-wrap capture-wrap--narrow">
+              <ZoomImage className="tuiles-figure" title="Conversations en tuiles" description="Capture complète : le canal suivi, avec deux messages directs ouverts en petites fenêtres." fullSrc={tuilesFull} fullWidth={1067} fullHeight={1177} fullAlt="Capture complète « Conversations en tuiles » : le canal de discussion avec deux fenêtres de messages directs flottantes.">
+                <img src={tuilesCard} width="1072" height="535" loading="lazy" alt="Capture « Conversations en tuiles » : deux fenêtres de messages directs flottantes au-dessus du canal que vous suivez." />
+              </ZoomImage>
+              <p className="browser-caption"><span>Aperçu illustratif</span> Capture « Conversations en tuiles »</p>
+            </div>
+          </div>
+        </section>
+
         <section className="section task-feature" id="taches">
           <div className="container">
             <div className="section-heading">
-              <span className="kicker">Power Feature 01 · Tâches dans kChat</span>
+              <span className="kicker">Power Feature 03 · Tâches dans kChat</span>
               <h2>kChat n’a pas de liste de tâches.<br /><span className="gradient-text">Qawet l’ajoute.</span></h2>
               <p>Du message à la tâche, et retour. Les échanges avancent, sans perdre les choses à faire.</p>
             </div>
-            <WorkspaceDemo />
+            <div className="task-compare">
+              <TaskMotion />
+            </div>
             <div className="steps">
               <div>
                 <span className="step-number">1</span>
@@ -159,12 +185,11 @@ function Index() {
                   </div>
                 </div>
               </article>
-              <TuilesCard />
             </div>
           </div>
         </section>
 
-        <section className="privacy-band">
+        <section className="privacy-band" id="confidentialite">
           <div className="container privacy-layout">
             <div>
               <span className="kicker">La confidentialité, sans détour</span>
@@ -180,7 +205,7 @@ function Index() {
           </div>
         </section>
 
-        <section className="section premium-section">
+        <section className="section premium-section" id="premium">
           <div className="container">
             <div className="section-heading">
               <span className="kicker">Et pour la suite ?</span>

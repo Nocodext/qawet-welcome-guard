@@ -1,5 +1,9 @@
-# Déploiement sur Netlify. Le preset Nitro « netlify » (choisi automatiquement par le build) écrit le site statique dans dist/
-# et le rendu serveur dans .netlify/functions-internal : on publie donc dist, pas dist/client.
+# Déploiement sur Netlify, sans build côté Netlify : le build est fait par GitHub Actions
+# (.github/workflows/deploy-netlify.yml) avec NITRO_PRESET=netlify, puis envoyé avec
+# « netlify deploy --prod --no-build --dir=dist ».
+# Le preset Nitro « netlify » écrit le site statique dans dist/ et le rendu serveur dans
+# .netlify/v1/functions : on publie donc dist, pas dist/client.
+# Variables d'exécution (BREVO_API_KEY, SUPABASE_*) : à définir dans l'interface Netlify.
 # Lovable ignore ce fichier.
 [build]
   command = "npm run build"
