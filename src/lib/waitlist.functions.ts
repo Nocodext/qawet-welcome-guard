@@ -1,40 +1,37 @@
 import { createServerFn } from '@tanstack/react-start';
 import { getRequest } from '@tanstack/react-start/server';
-import { brevoContact, brevoSucceeded, waitlistSchema } from './waitlist';
+import { waitlistSchema } from './waitlist';
 
 export const joinWaitlist = createServerFn({ method: 'POST' })
   .validator((input: unknown) => waitlistSchema.parse(input))
   .handler(async ({ data }) => {
     // Honeypot: do not send bot submissions to Brevo, and do not expose detection.
     if (data.miel) return { success: true };
-    const apiKey = process.env['BREVO_API_KEY'];
-    if (!apiKey) return { success: false, unavailable: true };
     const request = getRequest();
     const origin = request.headers.get('origin');
     const ownOrigin = new URL(request.url).origin;
     if (origin && origin !== ownOrigin && origin !== 'https://qawet.com' && origin !== 'https://www.qawet.com' && !/^http:\/\/localhost(:\d+)?$/.test(origin)) return { success: false };
-    // The edge-provided IP is never stored; a keyed daily hash is retained for one hour.
-    // Cloudflare (hébergement Lovable) puis Netlify, puis premier maillon de x-forwarded-for
-    const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-nf-client-connection-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local-preview';
-    const hash = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`${apiKey}:${ip}:${new Date().toISOString().slice(0, 10)}`));
-    const key = Array.from(new Uint8Array(hash), byte => byte.toString(16).padStart(2, '0')).join('');
-    const { supabaseAdmin } = await import('@/integrations/supabase/client.server');
-    const { data: allowed, error } = await supabaseAdmin.rpc('qawet_take_slot', { p_key: key });
-    if (error || !allowed) return { success: false };
-    // Only the email, list 16 and updateEnabled are sent. No custom attributes.
-    // Double opt-in remains disabled until templateId and redirectionUrl are supplied.
+    // Limitation Cloudflare (Workers Rate Limiting, binding SIGNUP_LIMITER ajouté au déploiement) : 5 essais par minute et par IP.
+    // Sans le binding (développement local), aucune limite.
+    const limiter = (globalThis as { __env__?: { SIGNUP_LIMITER?: { limit: (o: { key: string }) => Promise<{ success: boolean }> } } }).__env__?.SIGNUP_LIMITER;
+    if (limiter) {
+      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-nf-client-connection-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local-preview';
+      const { success } = await limiter.limit({ key: ip });
+      if (!success) return { success: false, limited: true };
+    }
+    // L'inscription est faite côté serveur par la fonction Supabase « newsletter-subscribe » (même que la landing nocodext) :
+    // la clé Brevo n'existe que là, jamais dans ce Worker. Seuls l'e-mail et le produit « qawet » (liste Brevo 16) sont envoyés.
+    const url = process.env['SUPABASE_URL']?.replace(/\/+$/, '');
+    if (!url) return { success: false, unavailable: true };
     try {
-      const response = await fetch('https://api.brevo.com/v3/contacts', {
+      const response = await fetch(`${url}/functions/v1/newsletter-subscribe`, {
         method: 'POST',
-        headers: { 'api-key': apiKey, 'Content-Type': 'application/json' },
-        body: JSON.stringify(brevoContact(data.email)),
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email: data.email, productName: 'qawet' }),
         signal: AbortSignal.timeout(10000),
       });
-      if (brevoSucceeded(response.status)) return { success: true };
-      const body: unknown = await response.json().catch(() => null);
-      const code = body && typeof body === 'object' && 'code' in body && typeof body.code === 'string' ? body.code : '';
-      if (brevoSucceeded(response.status, code)) return { success: true };
-      console.error('Brevo waitlist rejected', response.status, code);
+      if (response.ok) return { success: true };
+      console.error('Newsletter subscribe rejected', response.status);
       return { success: false };
     } catch { return { success: false }; }
   });

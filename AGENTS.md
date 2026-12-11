@@ -31,8 +31,8 @@ use the editor.
 
 ## Application rules
 - Keep marketing sections on the index with hash navigation, use /privacy for the privacy page, and redirect /confidentialite permanently to /privacy to preserve existing public links.
-- Keep waitlist validation and Brevo payload rules in a browser-safe module; call Brevo only from a server function, so secrets never enter the browser.
-- Rate-limit public waitlist submissions atomically through a service-role-only database function using keyed IP hashes, so limits survive stateless server instances without storing raw addresses.
+- Keep waitlist validation in a browser-safe module that never contains a Brevo list id. Signup goes through a server function that calls the Supabase edge function `newsletter-subscribe` (project `umnmvwyxjxswwidueaqy`) with `{ email, productName: 'qawet' }`; only that function holds the Brevo key and maps `qawet` to its Brevo list.
+- Rate-limit public waitlist submissions with the Cloudflare Workers Rate Limiting binding `SIGNUP_LIMITER` (5 per minute per IP), added to the generated `wrangler.json` by `.github/workflows/deploy-cloudflare.yml`; no raw addresses are stored.
 - Uploaded product imagery must remove third-party brand marks; mark recreated previews as illustrative, so they cannot be mistaken for official captures.
 - Import images directly from `src/assets` (for example `import logo from '@/assets/qawet-logo.png'`) and use the imported value as `src`. Never import the `*.asset.json` pointer files and never reference `/__l5e/` URLs: the site is also deployed on Netlify, where those paths do not exist and the images would be missing from the build.
 - Keep the public `/support` route (support page) live and linked from the footer: its URL is declared as the support URL in the Chrome Web Store listing and must always answer 200. Contact address: `contact@qawet.com`.
