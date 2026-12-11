@@ -1,0 +1,46 @@
+# Build sur GitHub Actions, puis envoi du Worker Cloudflare avec wrangler.
+# Secrets GitHub requis : CLOUDFLARE_API_TOKEN (droits « Edit Cloudflare Workers ») et CLOUDFLARE_ACCOUNT_ID.
+# Secrets d'exécution du Worker (BREVO_API_KEY, SUPABASE_URL, SUPABASE_SERVICE_ROLE_KEY, SUPABASE_PUBLISHABLE_KEY) :
+# posés une seule fois à la main avec « wrangler secret put <NOM> --name qawet-site », jamais dans ce dépôt.
+name: Deploy to Cloudflare
+
+on:
+  push:
+    branches: [deploy/cloudflare]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-cloudflare
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+        with:
+          bun-version: 1.4.5
+
+      # wrangler ne fonctionne pas sous Bun (fetch/undici) : il tourne sous Node.
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - run: bun install --frozen-lockfile
+
+      - run: bunx tsc --noEmit
+
+      - run: bun run test
+
+      # Sans NITRO_PRESET, la config Lovable construit pour Cloudflare : .output/ + wrangler.json + .wrangler/deploy/config.json.
+      - run: bun run build
+
+      # --name : le nom généré par Nitro vient du chemin du dossier, on le fixe.
+      # nodejs_compat : le code serveur lit ses secrets via process.env.
+      - run: npx --yes wrangler@4 deploy --name qawet-site --compatibility-flags nodejs_compat
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
