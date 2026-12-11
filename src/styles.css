@@ -276,6 +276,11 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .consent { display: flex; align-items: flex-start; text-align: left; gap: 9px; font-size: 15px; color: var(--muted-foreground); line-height: 1.7; }
 .consent input { margin-top: 4px; accent-color: var(--primary); flex-shrink: 0; }
 .consent a { color: var(--primary); text-decoration: underline; }
+.signup-modal { max-width: 420px; padding: 32px 28px 26px; gap: 10px; border-radius: 20px; align-items: center; justify-items: center; text-align: center; background: var(--background); }
+.signup-modal-icon { width: 44px; height: 44px; color: var(--primary); }
+.signup-modal[data-ok="false"] .signup-modal-icon { color: var(--warm); }
+.signup-modal [data-slot="dialog-title"], .signup-modal h2 { font-size: 20px; letter-spacing: -.015em; }
+.signup-modal p { margin: 0 0 8px; font-size: 14px; line-height: 1.6; color: var(--muted-foreground); }
 .form-status { min-height: 25px; margin-top: 16px; font-size: 13px; }
 .honeypot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 

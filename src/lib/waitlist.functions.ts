@@ -15,7 +15,7 @@ export const joinWaitlist = createServerFn({ method: 'POST' })
     // Sans le binding (développement local), aucune limite.
     const limiter = (globalThis as { __env__?: { SIGNUP_LIMITER?: { limit: (o: { key: string }) => Promise<{ success: boolean }> } } }).__env__?.SIGNUP_LIMITER;
     if (limiter) {
-      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-nf-client-connection-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local-preview';
+      const ip = request.headers.get('cf-connecting-ip') ?? request.headers.get('x-forwarded-for')?.split(',')[0]?.trim() ?? 'local-preview';
       const { success } = await limiter.limit({ key: ip });
       if (!success) return { success: false, limited: true };
     }
