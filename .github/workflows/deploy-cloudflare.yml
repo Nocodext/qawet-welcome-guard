@@ -6,7 +6,7 @@ name: Deploy to Cloudflare
 
 on:
   push:
-    branches: [deploy/cloudflare]
+    branches: [main]
   workflow_dispatch:
 
 concurrency:
