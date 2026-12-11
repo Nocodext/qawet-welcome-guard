@@ -22,11 +22,12 @@ export const joinWaitlist = createServerFn({ method: 'POST' })
     // L'inscription est faite côté serveur par la fonction Supabase « newsletter-subscribe » (même que la landing nocodext) :
     // la clé Brevo n'existe que là, jamais dans ce Worker. Seuls l'e-mail et le produit « qawet » (liste Brevo 16) sont envoyés.
     const url = process.env['SUPABASE_URL']?.replace(/\/+$/, '');
-    if (!url) return { success: false, unavailable: true };
+    const secret = process.env['QAWET_SIGNUP_SECRET'];
+    if (!url || !secret) return { success: false, unavailable: true };
     try {
       const response = await fetch(`${url}/functions/v1/newsletter-subscribe`, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
+        headers: { 'Content-Type': 'application/json', 'x-qawet-secret': secret },
         body: JSON.stringify({ email: data.email, productName: 'qawet' }),
         signal: AbortSignal.timeout(10000),
       });
