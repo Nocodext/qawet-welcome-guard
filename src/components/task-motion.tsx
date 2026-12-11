@@ -9,6 +9,8 @@ import gridWebm from '@/assets/qawet-tmux-grille.webm';
 import gridMp4 from '@/assets/qawet-tmux-grille.mp4';
 import popupsWebm from '@/assets/qawet-tmux-popups.webm';
 import popupsMp4 from '@/assets/qawet-tmux-popups.mp4';
+import taskPoster from '@/assets/qawet-kchat-ktodos-poster.jpg';
+import gotoPoster from '@/assets/qawet-ktodos-goto-poster.jpg';
 import gridPoster from '@/assets/qawet-tmux-grille-poster.jpg';
 import popupsPoster from '@/assets/qawet-tmux-popups-poster.jpg';
 
@@ -24,61 +26,54 @@ const POPUPS_ALT = 'Animation « Popups groupées » : kChat, Mail, Calendar et 
 const POPUPS_CLIP: Clip = { webm: popupsWebm, mp4: popupsMp4, alt: POPUPS_ALT, width: 2048, height: 858 };
 const GRID_CLIP: Clip = { webm: gridWebm, mp4: gridMp4, alt: GRID_ALT, width: 1280, height: 848 };
 
+type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
+
 /**
- * Vidéo muette en boucle avec les contrôles natifs du navigateur (pause, plein écran…, WCAG 2.2.2).
- * Elle ne démarre pas si le visiteur a demandé de réduire les animations, et se met en pause hors écran.
+ * Carte à image fixe : rien ne bouge au défilement. Au survol (souris ou clavier) l'aperçu muet joue en boucle sur l'image, il ne se
+ * charge qu'à ce moment-là ; un clic (image ou bouton) ouvre la vidéo en grand dans une modale avec le lecteur natif.
+ * Sans survol (écran tactile) : image seule, puis modale.
  */
-function MotionVideo({ clip }: { clip: Clip }) {
-  const ref = useRef<HTMLVideoElement>(null);
-  const userPaused = useRef(false);
-  const autoPaused = useRef(false); // pause posée par nous (hors écran), à ne pas confondre avec celle du visiteur
+function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProps) {
+  const preview = useRef<HTMLVideoElement>(null);
+  const [armed, setArmed] = useState(false); // sources posées au premier survol seulement
+  const [live, setLive] = useState(false);
+
+  const start = () => {
+    // Aperçu déclenché par le visiteur lui-même (survol) et interrompu dès que la souris sort : il reste permis même avec « réduire les animations »
+    // (rien ne démarre seul au défilement). La modale garde de toute façon les contrôles natifs.
+    setArmed(true);
+    setLive(true);
+  };
+  const stop = () => setLive(false);
 
   useEffect(() => {
-    const video = ref.current;
+    const video = preview.current;
     if (!video) return;
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (reduce.matches) {
-      userPaused.current = true;
-      video.pause();
-    }
-    const onPause = () => { if (!video.ended && !autoPaused.current) userPaused.current = true; };
-    const onPlay = () => { userPaused.current = false; };
-    video.addEventListener('pause', onPause);
-    video.addEventListener('play', onPlay);
-    const observer = new IntersectionObserver(([entry]) => {
-      if (!entry) return;
-      if (entry.isIntersecting) {
-        if (!userPaused.current) void video.play().catch(() => undefined);
-      } else {
-        autoPaused.current = true;
-        video.pause();
-        window.setTimeout(() => { autoPaused.current = false; }, 50);
-      }
-    }, { threshold: 0.25 });
-    observer.observe(video);
-    return () => { observer.disconnect(); video.removeEventListener('pause', onPause); video.removeEventListener('play', onPlay); };
-  }, []);
+    if (live) void video.play().catch(() => undefined);
+    else { video.pause(); video.currentTime = 0; }
+  }, [live, armed]);
 
-  return (
-    <div className="motion-video">
-      <video ref={ref} width={clip.width} height={clip.height} autoPlay muted loop playsInline controls preload="metadata" aria-label={clip.alt}>
-        <source src={clip.webm} type="video/webm" />
-        <source src={clip.mp4} type="video/mp4" />
-      </video>
-    </div>
-  );
-}
-
-type TmuxCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
-
-/** Carte à image fixe : le bouton lecture ouvre la vidéo en grand dans une modale (lecteur natif), chargée seulement à ce moment. */
-function TmuxCard({ clip, poster, mode, title, text, className }: TmuxCardProps) {
   return (
     <figure className={`tmux-card ${className}`}>
-      <Dialog>
+      <Dialog onOpenChange={(open) => { if (open) stop(); }}>
         <DialogTrigger asChild>
-          <button type="button" className="tmux-poster" aria-label={`Lire la vidéo : ${title}`}>
+          <button
+            type="button"
+            className="tmux-poster"
+            data-live={live ? '' : undefined}
+            aria-label={`Lire la vidéo : ${title}`}
+            onPointerEnter={(e) => { if (e.pointerType === 'mouse') start(); }}
+            onPointerLeave={stop}
+            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) start(); }}
+            onBlur={stop}
+          >
             <img src={poster} width={clip.width} height={clip.height} loading="lazy" decoding="async" alt={clip.alt} />
+            {armed && (
+              <video ref={preview} className="tmux-preview" width={clip.width} height={clip.height} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+                <source src={clip.webm} type="video/webm" />
+                <source src={clip.mp4} type="video/mp4" />
+              </video>
+            )}
             <span className="tmux-play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
           </button>
         </DialogTrigger>
@@ -104,22 +99,22 @@ function TmuxCard({ clip, poster, mode, title, text, className }: TmuxCardProps)
 export function TaskMotion() {
   return (
     <div className="task-pair">
-      <figure className="task-motion">
-        <MotionVideo clip={TASK_CLIP} />
-        <figcaption className="task-caption">
-          <strong>Du message à la tâche</strong>
-          <span>Sélectionnez un passage dans kChat : il devient une tâche kTodos en un clic.</span>
-        </figcaption>
-        <p className="browser-caption"><span>Aperçu illustratif</span> Animation « kChat message → kTodos »</p>
-      </figure>
-      <figure className="task-motion">
-        <MotionVideo clip={GOTO_CLIP} />
-        <figcaption className="task-caption">
-          <strong>De la tâche au message</strong>
-          <span>Cherchez une tâche, cliquez la flèche : vous êtes au message d’origine, d’où un clic rouvre la tâche.</span>
-        </figcaption>
-        <p className="browser-caption"><span>Aperçu illustratif</span> Animation « Retour au message d’origine »</p>
-      </figure>
+      <VideoCard
+        className="task-card"
+        clip={TASK_CLIP}
+        poster={taskPoster}
+        mode="De kChat vers kTodos"
+        title="Du message à la tâche"
+        text="Sélectionnez un passage dans un message kChat : il devient une tâche kTodos en un clic, et reste souligné tant que la tâche est en cours."
+      />
+      <VideoCard
+        className="task-card"
+        clip={GOTO_CLIP}
+        poster={gotoPoster}
+        mode="De kTodos vers kChat"
+        title="De la tâche au message"
+        text="Cherchez une tâche, cliquez la flèche : vous revenez au message d’origine, depuis n’importe quel canal. Un clic sur le passage souligné rouvre la tâche."
+      />
     </div>
   );
 }
@@ -127,7 +122,7 @@ export function TaskMotion() {
 export function TmuxMotion() {
   return (
     <div className="tmux-cards">
-      <TmuxCard
+      <VideoCard
         className="tmux-card--grid"
         clip={GRID_CLIP}
         poster={gridPoster}
@@ -135,7 +130,7 @@ export function TmuxMotion() {
         title="Tout dans un seul onglet"
         text="kChat, Mail, Calendar et kDrive s’affichent côte à côte dans un onglet. Glissez une vue sur une autre pour échanger leurs places : si vous en fermez une, les autres prennent la place libérée."
       />
-      <TmuxCard
+      <VideoCard
         className="tmux-card--popups"
         clip={POPUPS_CLIP}
         poster={popupsPoster}
