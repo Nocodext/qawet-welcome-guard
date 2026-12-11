@@ -119,7 +119,7 @@ function Index() {
             <div className="section-heading">
               <span className="kicker">Power Feature 03 · Tâches dans kChat</span>
               <h2>kChat n’a pas de liste de tâches.<br /><span className="gradient-text">Qawet l’ajoute.</span></h2>
-              <p>Du message à la tâche, et retour. Les échanges avancent, sans perdre les choses à faire.</p>
+              <p>Du message à la tâche, et de la tâche au message. Les échanges avancent, sans perdre les choses à faire.</p>
             </div>
             <div className="task-compare">
               <TaskMotion />
