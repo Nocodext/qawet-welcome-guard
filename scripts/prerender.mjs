@@ -2,6 +2,8 @@
 // Le prérendu intégré de TanStack ne peut pas charger le build Cloudflare sous Node (import « cloudflare:workers ») :
 // on lance donc le Worker construit dans workerd (wrangler dev, en local), on demande chaque page, puis on écrit
 // le HTML dans .output/public. Cloudflare sert ensuite ces fichiers directement depuis le CDN, sans exécuter le Worker.
+// Les pages sont écrites en « privacy.html » (et non « privacy/index.html ») : Cloudflare les sert alors directement à /privacy,
+// sans redirection 307 vers /privacy/ (l'URL /support doit répondre 200, elle est déclarée au Chrome Web Store).
 // Les routes absentes de cette liste (redirection /confidentialite, pages inconnues, inscription) restent gérées par le Worker.
 import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
@@ -42,7 +44,7 @@ try {
     if (res.status !== 200 || !(res.headers.get('content-type') ?? '').includes('text/html') || !html.includes('</html>')) {
       throw new Error(`Prérendu de ${path} refusé : statut ${res.status}`);
     }
-    const file = join('.output/public', path === '/' ? 'index.html' : `${path.slice(1)}/index.html`);
+    const file = join('.output/public', path === '/' ? 'index.html' : `${path.slice(1)}.html`);
     await mkdir(dirname(file), { recursive: true });
     await writeFile(file, html);
     console.log(`prérendu ${path} -> ${file} (${html.length} octets)`);
