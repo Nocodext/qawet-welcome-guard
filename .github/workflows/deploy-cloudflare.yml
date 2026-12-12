@@ -38,6 +38,9 @@ jobs:
       # Sans NITRO_PRESET, la config Lovable construit pour Cloudflare : .output/ + wrangler.json + .wrangler/deploy/config.json.
       - run: bun run build
 
+      # Prérendu : écrit le HTML de /, /privacy et /support dans .output/public (servi par le CDN, sans exécuter le Worker).
+      - run: node scripts/prerender.mjs
+
       # Limitation Cloudflare des inscriptions : on ajoute au wrangler.json généré par Nitro un binding Workers Rate Limiting
       # (5 essais par minute et par IP), lu par src/lib/waitlist.functions.ts sous le nom SIGNUP_LIMITER.
       - run: |
