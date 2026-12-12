@@ -16,7 +16,7 @@ import {
 import { ZoomImage } from '@/components/zoom-image';
 import { Button } from '@/components/ui/button';
 import { Header, Footer, NotifyButton } from '@/components/qawet-shell';
-import { TaskMotion, TmuxMotion } from '@/components/task-motion';
+import { TaskMotion, TmuxMotion, TuilesMotion } from '@/components/task-motion';
 import { WaitlistForm } from '@/components/waitlist-form';
 import { InstallButton } from '@/components/install-button';
 import mosaic from '@/assets/qawet-mosaique.webp';
@@ -111,6 +111,7 @@ function Index() {
               </ZoomImage>
               <p className="browser-caption"><span>Aperçu illustratif</span> Capture « Conversations en tuiles »</p>
             </div>
+            <TuilesMotion />
           </div>
         </section>
 

@@ -9,10 +9,13 @@ import gridWebm from '@/assets/qawet-tmux-grille.webm';
 import gridMp4 from '@/assets/qawet-tmux-grille.mp4';
 import popupsWebm from '@/assets/qawet-tmux-popups.webm';
 import popupsMp4 from '@/assets/qawet-tmux-popups.mp4';
+import tuilesWebm from '@/assets/qawet-tuiles.webm';
+import tuilesMp4 from '@/assets/qawet-tuiles.mp4';
 import taskPoster from '@/assets/qawet-kchat-ktodos-poster.jpg';
 import gotoPoster from '@/assets/qawet-ktodos-goto-poster.jpg';
 import gridPoster from '@/assets/qawet-tmux-grille-poster.jpg';
 import popupsPoster from '@/assets/qawet-tmux-popups-poster.jpg';
+import tuilesPoster from '@/assets/qawet-tuiles-poster.jpg';
 
 const ALT = 'Animation « kChat message → kTodos » : un texte est sélectionné dans un message kChat, devient une tâche kTodos, puis on retrouve le message d’origine.';
 const GRID_ALT = 'Animation « Grille tmux » : kSuite Mail, puis kChat, Mail, Calendar et kDrive s’affichent en grille 2×2 ; on permute deux vues, on en ferme une, une autre prend la place libre, puis on revient à kSuite.';
@@ -25,6 +28,9 @@ const GOTO_CLIP: Clip = { webm: gotoWebm, mp4: gotoMp4, alt: GOTO_ALT, width: 10
 const POPUPS_ALT = 'Animation « Popups groupées » : kChat, Mail, Calendar et kDrive s’ouvrent en quatre fenêtres flottantes ; on les déplace ensemble vers la gauche de l’écran, on en permute deux, on ferme kDrive et kChat s’étire sur l’espace libéré, puis on revient à kSuite.';
 const POPUPS_CLIP: Clip = { webm: popupsWebm, mp4: popupsMp4, alt: POPUPS_ALT, width: 2048, height: 858 };
 const GRID_CLIP: Clip = { webm: gridWebm, mp4: gridMp4, alt: GRID_ALT, width: 1280, height: 848 };
+
+const TUILES_ALT = 'Animation « Conversations en tuiles » : on clique trois messages directs, qui s’ouvrent en tuiles par-dessus la page ; on réduit puis on déplie une tuile, on passe le thème en sombre depuis les réglages Qawet, puis on le remet en clair, on fait glisser des tuiles à l’horizontale, puis on les ferme.';
+const TUILES_CLIP: Clip = { webm: tuilesWebm, mp4: tuilesMp4, alt: TUILES_ALT, width: 1000, height: 770 };
 
 type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
 
@@ -137,6 +143,21 @@ export function TmuxMotion() {
         mode="Mode « Popups groupées »"
         title="Des fenêtres libres sur votre bureau"
         text="Quatre fenêtres flottantes, que vous déplacez toutes ensemble d’un seul geste, par exemple à côté de votre navigateur. Échangez deux fenêtres en les glissant l’une sur l’autre ; fermez-en une, la voisine s’étire pour occuper tout l’espace."
+      />
+    </div>
+  );
+}
+
+export function TuilesMotion() {
+  return (
+    <div className="tuiles-video">
+      <VideoCard
+        className="task-card"
+        clip={TUILES_CLIP}
+        poster={tuilesPoster}
+        mode="Conversations en tuiles"
+        title="Ouvrir, ranger, déplacer, fermer"
+        text="Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic."
       />
     </div>
   );
