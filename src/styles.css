@@ -207,7 +207,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .trust-strip { margin-top: 0; background: color-mix(in oklab, var(--secondary) 76%, var(--background)); border-block: 1px solid var(--border); padding: 34px 0; }
 .trust-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
 .trust-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 56px; }
-.trust-inner span { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--foreground); }
+.trust-inner span { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 500; letter-spacing: -.01em; color: var(--foreground); }
 .trust-inner svg { box-sizing: content-box; flex-shrink: 0; width: 22px; height: 22px; padding: 9px; border-radius: 12px; background: var(--accent); color: var(--primary); }
 
 .section { padding: 104px 0; }
