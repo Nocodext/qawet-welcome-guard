@@ -100,7 +100,7 @@ function Index() {
                 <MessageSquare /> Conversations en tuiles
               </span>
               <span>
-                <LayoutGrid /> kSuite en un onglet
+                <LayoutGrid /> Toute la kSuite en une seule vue
               </span>
             </div>
             <div className="trust-row">
