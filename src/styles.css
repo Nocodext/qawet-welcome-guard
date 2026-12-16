@@ -55,7 +55,7 @@
   --install-shadow-hover: 0 5px 8px color-mix(in oklab, var(--night) 12%, transparent), 0 12px 28px color-mix(in oklab, var(--night) 24%, transparent), inset 0 1px 0 color-mix(in oklab, var(--night-foreground) 24%, transparent);
 }
 
-:root { color-scheme: light; }
+:root { color-scheme: light; --nav-space: 106px; } /* hauteur de la barre de navigation + sa marge : le hero passe dessous, son fond va jusqu'en haut de la page */
 /* Thème sombre : variables seulement, activées par data-theme="dark" sur <html> (voir le script de __root.tsx et le bouton ThemeToggle) */
 :root[data-theme="dark"] {
   color-scheme: dark;
@@ -160,7 +160,8 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 
 .hero {
   position: relative;
-  padding: 94px 0 0;
+  margin-top: calc(-1 * var(--nav-space));
+  padding: calc(94px + var(--nav-space)) 0 0;
   text-align: center;
   overflow: hidden;
   background:
@@ -353,7 +354,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 
 @media (max-width: 900px) {
   .container { width: calc(100% - 40px); }
-  .hero { padding-top: 76px; }
+  .hero { padding-top: calc(76px + var(--nav-space)); }
   h1 { font-size: 54px; }
   .workspace { grid-template-columns: 145px 1fr 230px; }
   .workspace-sidebar { padding: 18px 10px; }
@@ -367,6 +368,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 
 @media (max-width: 600px) {
   .container { width: calc(100% - 32px); }
+  :root { --nav-space: 80px; }
   .site-nav { top: 8px; height: 72px; margin-top: 8px; padding-left: 12px; border-radius: 15px; }
   .wordmark { font-size: 22px; }
   .brand img { width: 34px; height: 34px; }
@@ -374,7 +376,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .nav-links { gap: 0; }
   .nav-links > .nav-item { display: none; }
   .nav-links .cta, .nav-links a { min-height: 40px; padding-inline: 13px; font-size: 12px; }
-  .hero { padding-top: 56px; }
+  .hero { padding-top: calc(56px + var(--nav-space)); }
   h1 { font-size: 40px; line-height: 1.1; margin-top: 24px; letter-spacing: -.04em; }
   .hero-description { font-size: 15px; }
   .hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 600; color: var(--foreground); }
