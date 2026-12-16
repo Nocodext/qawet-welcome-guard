@@ -3,12 +3,13 @@ import { ArrowUpRight, ArrowRight } from 'lucide-react';
 import logo from '@/assets/qawet-logo.png';
 import { Button } from '@/components/ui/button';
 import { InstallButton } from '@/components/install-button';
+import { ThemeToggle } from "./theme-toggle";
 
 export function Brand() {
   return <div className="brand"><Link to="/" className="brand-link" aria-label="Qawet, accueil"><img src={logo} width="43" height="43" alt="" /><span className="wordmark">Qawet</span></Link><a className="signature" href="https://nocodext.studio" target="_blank" rel="noopener noreferrer">by nocod<span className="signature-ext">ext</span>.studio</a></div>;
 }
 export function Header() {
-  return <><a href="#contenu" className="skip-link">Aller au contenu</a><header className="container site-nav"><Brand /><nav className="nav-links" aria-label="Navigation principale"><Link className="nav-item" to="/" hash="fonctions">Fonctions</Link><Link className="nav-item" to="/privacy">Confidentialité</Link><InstallButton compact /></nav></header></>;
+  return <><a href="#contenu" className="skip-link">Aller au contenu</a><header className="container site-nav"><Brand /><nav className="nav-links" aria-label="Navigation principale"><Link className="nav-item" to="/" hash="fonctions">Fonctions</Link><Link className="nav-item" to="/privacy">Confidentialité</Link><ThemeToggle /><InstallButton compact /></nav></header></>;
 }
 export function Footer() {
   return <footer className="footer container"><div className="footer-top"><Brand /><div className="footer-links"><Link to="/privacy">Confidentialité</Link><Link to="/support">Support</Link><a href="mailto:contact@qawet.com">contact@qawet.com <ArrowUpRight size={12} className="inline" /></a></div></div><div className="footer-bottom"><p>Qawet est un produit indépendant, non affilié à Infomaniak. kSuite, kChat, kMail et Infomaniak sont des marques de leurs propriétaires.</p><span>© 2026 Qawet</span></div></footer>;
