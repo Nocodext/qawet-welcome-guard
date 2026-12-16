@@ -2,7 +2,7 @@ import { Moon, Sun } from "lucide-react";
 
 const KEY = "qawet-theme";
 
-/** Bascule clair / sombre. Le thème initial (choix mémorisé, sinon réglage du système) est posé avant l'affichage par le script de __root.tsx. */
+/** Bascule clair / sombre. Le thème initial (choix mémorisé, sinon sombre) est posé avant l'affichage par le script de __root.tsx. */
 export function ThemeToggle() {
   const toggle = () => {
     const root = document.documentElement;
