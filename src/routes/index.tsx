@@ -16,6 +16,7 @@ import {
   Sparkles,
 } from "lucide-react";
 import { ZoomImage } from "@/components/zoom-image";
+import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
 import { TaskMotion, TmuxMotion, TuilesMotion } from "@/components/task-motion";
@@ -51,7 +52,7 @@ function Index() {
         <section className="hero" id="accueil">
           <div className="container hero-inner">
             <h1>
-              Qawet, c’est kSuite
+              Qawet, c’est <KMark />Suite
               <br />
               avec <span className="gradient-text">des superpouvoirs.</span>
             </h1>
