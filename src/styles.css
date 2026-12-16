@@ -189,7 +189,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .k-mark { display: inline-block; width: .6em; height: .76em; margin-right: .02em; vertical-align: -.015em; }
 .gradient-text { background: var(--title-gradient); color: transparent; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-description { max-width: 690px; margin: auto; font-size: 18px; line-height: 1.7; color: var(--muted-foreground); }
-.hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 600; color: var(--foreground); }
+.hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 500; color: var(--foreground); }
 .hero-list li { display: flex; align-items: center; gap: 12px; }
 .hero-list svg { box-sizing: content-box; flex-shrink: 0; width: 14px; height: 14px; padding: 5px; border-radius: 50%; background: oklch(.62 .17 150); color: #fff; stroke-width: 3; }
 .hero-actions { display: flex; justify-content: center; align-items: flex-start; gap: 13px; margin-top: 32px; }
@@ -388,7 +388,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .hero { padding-top: calc(56px + var(--nav-space)); }
   h1 { font-size: 40px; line-height: 1.1; margin-top: 24px; letter-spacing: -.04em; }
   .hero-description { font-size: 15px; }
-  .hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 600; color: var(--foreground); }
+  .hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 500; color: var(--foreground); }
 .hero-list li { display: flex; align-items: center; gap: 12px; }
 .hero-list svg { box-sizing: content-box; flex-shrink: 0; width: 14px; height: 14px; padding: 5px; border-radius: 50%; background: oklch(.62 .17 150); color: #fff; stroke-width: 3; }
 .hero-actions { flex-direction: column; align-items: center; }
