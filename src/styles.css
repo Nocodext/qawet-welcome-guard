@@ -205,8 +205,9 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .browser-caption span { padding: 4px 8px; border: 1px solid color-mix(in oklab, var(--warm) 20%, var(--border)); border-radius: 999px; background: var(--warm-soft); color: var(--warm); font-size: 9px; font-weight: 600; text-transform: uppercase; }
 
 .trust-strip { margin-top: 0; background: color-mix(in oklab, var(--secondary) 76%, var(--background)); border-block: 1px solid var(--border); padding: 34px 0; }
-.trust-inner { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px 24px; align-items: center; }
-.trust-inner span { display: flex; gap: 10px; align-items: center; font-size: 15px; font-weight: 650; letter-spacing: -.01em; color: var(--foreground); }
+.trust-inner { display: flex; flex-direction: column; align-items: center; gap: 22px; }
+.trust-row { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 14px 56px; }
+.trust-inner span { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--foreground); }
 .trust-inner svg { box-sizing: content-box; flex-shrink: 0; width: 22px; height: 22px; padding: 9px; border-radius: 12px; background: var(--accent); color: var(--primary); }
 
 .section { padding: 104px 0; }
@@ -366,7 +367,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .workspace { grid-template-columns: 145px 1fr 230px; }
   .workspace-sidebar { padding: 18px 10px; }
   .workspace-main { padding: 16px; }
-  .trust-inner { gap: 25px; }
+  .trust-row { column-gap: 25px; }
   .section { padding: 78px 0; }
   .feature-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .privacy-layout { gap: 40px; }
@@ -400,7 +401,8 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .browser { border-radius: 13px; }
   .browser-caption { flex-wrap: wrap; font-size: 10px; }
   .trust-strip { margin-top: 0; }
-  .trust-inner { flex-wrap: wrap; gap: 14px 22px; }
+  .trust-inner { gap: 14px; }
+  .trust-row { gap: 14px 22px; }
   .trust-inner span { font-size: 15px; }
   .section { padding: 64px 0; }
   .section-heading { margin-bottom: 34px; }

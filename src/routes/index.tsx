@@ -92,21 +92,25 @@ function Index() {
 
         <div className="trust-strip" id="atouts">
           <div className="container trust-inner">
-            <span>
-              <ListTodo /> kChat message → kTodos
-            </span>
-            <span>
-              <MessageSquare /> Conversations en tuiles
-            </span>
-            <span>
-              <LayoutGrid /> kSuite en un onglet
-            </span>
-            <span>
-              <ListChecks /> kTodos partout
-            </span>
-            <span>
-              <MousePointer2 /> Organisation sur mesure
-            </span>
+            <div className="trust-row">
+              <span>
+                <ListTodo /> kChat message → kTodos
+              </span>
+              <span>
+                <MessageSquare /> Conversations en tuiles
+              </span>
+              <span>
+                <LayoutGrid /> kSuite en un onglet
+              </span>
+            </div>
+            <div className="trust-row">
+              <span>
+                <ListChecks /> kTodos partout
+              </span>
+              <span>
+                <MousePointer2 /> Organisation sur mesure
+              </span>
+            </div>
           </div>
         </div>
 
