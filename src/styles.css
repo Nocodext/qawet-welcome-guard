@@ -95,11 +95,11 @@
     var(--secondary);
 }
 :root[data-theme="dark"] .hero h1 {
-  /* Effet « soyeux » : la partie claire du titre est un fin dégradé vertical (blanc, puis un gris bleuté très léger), comme un satin qui accroche la lumière ;
-     le relief tient à trois ombres portées : un liseré clair net en haut, une ombre fine et nette en bas, un voile très doux derrière (le même filtre sert à la partie en dégradé) */
-  background: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(.86 .035 265) 100%);
+  /* Net avant tout : un fin dégradé vertical satiné sur la partie claire (blanc, puis gris bleuté très léger) et une seule ombre douce, sans décalage ni liseré,
+     pour que les lettres ne se dédoublent pas (le filtre vaut aussi pour la partie en dégradé) */
+  background: linear-gradient(180deg, oklch(1 0 0) 0%, oklch(.88 .03 265) 100%);
   background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-  filter: drop-shadow(0 -1px 0 oklch(1 0 0 / .28)) drop-shadow(0 1px 0.5px oklch(0 0 0 / .6)) drop-shadow(0 12px 22px oklch(0 0 0 / .32));
+  filter: drop-shadow(0 10px 22px oklch(0 0 0 / .3));
 }
 :root[data-theme="dark"] .feature-card, :root[data-theme="dark"] .mini-task, :root[data-theme="dark"] .premium-lines span { box-shadow: 0 4px 14px oklch(0 0 0 / .25); }
 :root[data-theme="dark"] .annot-zone { box-shadow: 0 0 0 3px oklch(.185 .022 265 / .85), 0 6px 18px oklch(0 0 0 / .4); }
