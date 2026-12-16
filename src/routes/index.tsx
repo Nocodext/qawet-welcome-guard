@@ -19,10 +19,9 @@ import { ZoomImage } from "@/components/zoom-image";
 import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
-import { TaskMotion, TmuxMotion, TuilesMotion } from "@/components/task-motion";
+import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesMotion } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
-import mosaic from "@/assets/qawet-mosaique.webp";
 import tuilesCard from "@/assets/qawet-conversations-tuiles-card.webp";
 import tuilesFull from "@/assets/qawet-conversations-tuiles-full.webp";
 
@@ -130,27 +129,9 @@ function Index() {
               </p>
             </div>
             <div className="capture-wrap">
-              <ZoomImage
-                title="Mosaïque kSuite"
-                description="kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
-                fullSrc={mosaic}
-                fullWidth={1800}
-                fullHeight={1326}
-                fullAlt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
-              >
-                <div className="browser capture-frame">
-                  <img
-                    className="product-capture"
-                    src={mosaic}
-                    width="1800"
-                    height="1326"
-                    loading="lazy"
-                    alt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
-                  />
-                </div>
-              </ZoomImage>
+              <MosaicPlayer />
               <p className="browser-caption">
-                <span>Aperçu illustratif</span> Capture « Mosaïque kSuite »
+                <span>Aperçu illustratif</span> Vidéo « Mosaïque kSuite »
               </p>
             </div>
           </div>

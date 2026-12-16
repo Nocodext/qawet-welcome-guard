@@ -13,6 +13,7 @@ import tuilesWebm from '@/assets/qawet-tuiles.webm';
 import tuilesMp4 from '@/assets/qawet-tuiles.mp4';
 import taskPoster from '@/assets/qawet-kchat-ktodos-poster.jpg';
 import gotoPoster from '@/assets/qawet-ktodos-goto-poster.jpg';
+import mosaic from '@/assets/qawet-mosaique.webp';
 import gridPoster from '@/assets/qawet-tmux-grille-poster.jpg';
 import popupsPoster from '@/assets/qawet-tmux-popups-poster.jpg';
 import tuilesPoster from '@/assets/qawet-tuiles-poster.jpg';
@@ -32,14 +33,19 @@ const GRID_CLIP: Clip = { webm: gridWebm, mp4: gridMp4, alt: GRID_ALT, width: 12
 const TUILES_ALT = 'Animation « Conversations en tuiles » : on clique trois messages directs, qui s’ouvrent en tuiles par-dessus la page ; on réduit puis on déplie une tuile, on passe le thème en sombre depuis les réglages Qawet, puis on le remet en clair, on fait glisser des tuiles à l’horizontale, puis on les ferme.';
 const TUILES_CLIP: Clip = { webm: tuilesWebm, mp4: tuilesMp4, alt: TUILES_ALT, width: 1000, height: 770 };
 
+const GRID_MODE = 'Mode « Grille intégrée »';
+const GRID_TITLE = 'Tout dans un seul onglet';
+const GRID_TEXT = 'kChat, Mail, Calendar et kDrive s’affichent côte à côte dans un onglet. Glissez une vue sur une autre pour échanger leurs places : si vous en fermez une, les autres prennent la place libérée.';
+
 type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
 
+type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number };
+
 /**
- * Carte à image fixe : rien ne bouge au défilement. Au survol (souris ou clavier) l'aperçu muet joue en boucle sur l'image, il ne se
- * charge qu'à ce moment-là ; un clic (image ou bouton) ouvre la vidéo en grand dans une modale avec le lecteur natif.
- * Sans survol (écran tactile) : image seule, puis modale.
+ * Image cliquable avec lecteur : au survol (souris ou clavier) l'aperçu muet joue en boucle sur l'image, il ne se charge qu'à ce moment-là ;
+ * un clic ouvre la vidéo en grand dans une modale avec le lecteur natif. Sans survol (écran tactile) : image seule, puis modale.
  */
-function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProps) {
+function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, posterHeight }: PosterProps) {
   const preview = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false); // sources posées au premier survol seulement
   const [live, setLive] = useState(false);
@@ -60,38 +66,45 @@ function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProp
   }, [live, armed]);
 
   return (
+    <Dialog onOpenChange={(open) => { if (open) stop(); }}>
+      <DialogTrigger asChild>
+        <button
+          type="button"
+          className="tmux-poster"
+          data-live={live ? '' : undefined}
+          aria-label={`Lire la vidéo : ${title}`}
+          onPointerEnter={(e) => { if (e.pointerType === 'mouse') start(); }}
+          onPointerLeave={stop}
+          onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) start(); }}
+          onBlur={stop}
+        >
+          <img src={poster} width={posterWidth ?? clip.width} height={posterHeight ?? clip.height} loading="lazy" decoding="async" alt={alt ?? clip.alt} />
+          {armed && (
+            <video ref={preview} className="tmux-preview" width={clip.width} height={clip.height} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
+              <source src={clip.webm} type="video/webm" />
+              <source src={clip.mp4} type="video/mp4" />
+            </video>
+          )}
+          <span className="tmux-play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
+        </button>
+      </DialogTrigger>
+      <DialogContent className="video-modal">
+        <DialogTitle>{mode} : {title}</DialogTitle>
+        <DialogDescription>{text}</DialogDescription>
+        <video className="video-modal-player" width={clip.width} height={clip.height} controls autoPlay playsInline preload="auto" poster={poster} aria-label={clip.alt}>
+          <source src={clip.webm} type="video/webm" />
+          <source src={clip.mp4} type="video/mp4" />
+        </video>
+      </DialogContent>
+    </Dialog>
+  );
+}
+
+/** Carte à image fixe : rien ne bouge au défilement ; l'image ouvre le lecteur (voir VideoPoster), la légende la décrit. */
+function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProps) {
+  return (
     <figure className={`tmux-card ${className}`}>
-      <Dialog onOpenChange={(open) => { if (open) stop(); }}>
-        <DialogTrigger asChild>
-          <button
-            type="button"
-            className="tmux-poster"
-            data-live={live ? '' : undefined}
-            aria-label={`Lire la vidéo : ${title}`}
-            onPointerEnter={(e) => { if (e.pointerType === 'mouse') start(); }}
-            onPointerLeave={stop}
-            onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) start(); }}
-            onBlur={stop}
-          >
-            <img src={poster} width={clip.width} height={clip.height} loading="lazy" decoding="async" alt={clip.alt} />
-            {armed && (
-              <video ref={preview} className="tmux-preview" width={clip.width} height={clip.height} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-                <source src={clip.webm} type="video/webm" />
-                <source src={clip.mp4} type="video/mp4" />
-              </video>
-            )}
-            <span className="tmux-play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
-          </button>
-        </DialogTrigger>
-        <DialogContent className="video-modal">
-          <DialogTitle>{mode} : {title}</DialogTitle>
-          <DialogDescription>{text}</DialogDescription>
-          <video className="video-modal-player" width={clip.width} height={clip.height} controls autoPlay playsInline preload="auto" poster={poster} aria-label={clip.alt}>
-            <source src={clip.webm} type="video/webm" />
-            <source src={clip.mp4} type="video/mp4" />
-          </video>
-        </DialogContent>
-      </Dialog>
+      <VideoPoster clip={clip} poster={poster} mode={mode} title={title} text={text} />
       <figcaption>
         <span className="tmux-card-mode">{mode}</span>
         <strong>{title}</strong>
@@ -132,9 +145,9 @@ export function TmuxMotion() {
         className="tmux-card--grid"
         clip={GRID_CLIP}
         poster={gridPoster}
-        mode="Mode « Grille intégrée »"
-        title="Tout dans un seul onglet"
-        text="kChat, Mail, Calendar et kDrive s’affichent côte à côte dans un onglet. Glissez une vue sur une autre pour échanger leurs places : si vous en fermez une, les autres prennent la place libérée."
+        mode={GRID_MODE}
+        title={GRID_TITLE}
+        text={GRID_TEXT}
       />
       <VideoCard
         className="tmux-card--popups"
@@ -160,5 +173,21 @@ export function TuilesMotion() {
         text="Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic."
       />
     </div>
+  );
+}
+
+/** Image de la section « Mosaïque » : la capture est l'image cliquable, qui lance la même vidéo que la carte « Grille intégrée ». */
+export function MosaicPlayer() {
+  return (
+    <VideoPoster
+      clip={GRID_CLIP}
+      poster={mosaic}
+      posterWidth={1800}
+      posterHeight={1326}
+      alt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
+      mode={GRID_MODE}
+      title={GRID_TITLE}
+      text={GRID_TEXT}
+    />
   );
 }
