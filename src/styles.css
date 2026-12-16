@@ -163,7 +163,7 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
 .hero {
   position: relative;
   margin-top: calc(-1 * var(--nav-space));
-  padding: calc(94px + var(--nav-space)) 0 0;
+  padding: calc(94px + var(--nav-space)) 0 64px; /* le fond du hero descend jusqu'à la bande de confiance : plus de bande nue entre les deux */
   text-align: center;
   overflow: hidden;
   background:
@@ -199,7 +199,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .browser-caption { display: flex; align-items: center; justify-content: center; gap: 8px; margin: 16px 0 0; font-size: 11px; color: var(--muted-foreground); }
 .browser-caption span { padding: 4px 8px; border: 1px solid color-mix(in oklab, var(--warm) 20%, var(--border)); border-radius: 999px; background: var(--warm-soft); color: var(--warm); font-size: 9px; font-weight: 600; text-transform: uppercase; }
 
-.trust-strip { margin-top: 64px; background: color-mix(in oklab, var(--secondary) 76%, var(--background)); border-block: 1px solid var(--border); padding: 34px 0; }
+.trust-strip { margin-top: 0; background: color-mix(in oklab, var(--secondary) 76%, var(--background)); border-block: 1px solid var(--border); padding: 34px 0; }
 .trust-inner { display: flex; justify-content: center; gap: 56px; align-items: center; }
 .trust-inner span { display: flex; gap: 12px; align-items: center; font-size: 18px; font-weight: 650; letter-spacing: -.01em; color: var(--foreground); }
 .trust-inner svg { box-sizing: content-box; flex-shrink: 0; width: 22px; height: 22px; padding: 9px; border-radius: 12px; background: var(--accent); color: var(--primary); }
@@ -394,7 +394,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .capture-wrap { margin-top: 36px; }
   .browser { border-radius: 13px; }
   .browser-caption { flex-wrap: wrap; font-size: 10px; }
-  .trust-strip { margin-top: 42px; }
+  .trust-strip { margin-top: 0; }
   .trust-inner { flex-wrap: wrap; gap: 14px 22px; }
   .trust-inner span { font-size: 15px; }
   .section { padding: 64px 0; }
