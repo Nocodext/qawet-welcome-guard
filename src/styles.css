@@ -287,13 +287,13 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 /* Bouton lecture : rond noir centré sur l'image */
 .tmux-play { position: absolute; inset: 0; margin: auto; display: grid; place-items: center; width: 68px; height: 68px; padding-left: 3px; border-radius: 50%; background: rgb(8 10 16 / .82); color: #fff; box-shadow: 0 8px 26px rgb(0 0 0 / .32); transition: transform .2s ease, background .2s ease; }
 .tmux-poster:hover .tmux-play { transform: scale(1.08); background: rgb(8 10 16 / .92); }
-/* Contour du bouton lecture : au survol, un arc orange vers bleu fait un tour complet sur le bord du bouton, sur son fond noir, sans écart (une seule fois), puis reste fermé tant que la souris est dessus. Joué même avec « réduire les animations » : déclenché par le visiteur, bref, unique et sans déplacement de la page (comme l'aperçu vidéo au survol) */
+/* Contour du bouton lecture : au survol, un arc orange vers bleu fait un tour complet sur le bord du bouton, sur son fond noir, sans écart (une seule fois), puis s'efface en douceur (0,45 s) ; il ne revient qu'au prochain survol. Joué même avec « réduire les animations » : déclenché par le visiteur, bref, unique et sans déplacement de la page (comme l'aperçu vidéo au survol) */
 @property --ring-a { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
 .tmux-play::after { content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none; opacity: 0;
   background: conic-gradient(from -90deg, var(--warm), var(--primary) var(--ring-a), transparent var(--ring-a));
   -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); mask: radial-gradient(farthest-side, transparent calc(100% - 3px), #000 calc(100% - 2.5px)); }
-.tmux-poster:hover .tmux-play::after, .tmux-poster:focus-visible .tmux-play::after { opacity: 1; animation: play-ring .9s cubic-bezier(.4, 0, .2, 1) 1 forwards; }
-@keyframes play-ring { from { --ring-a: 0deg; } to { --ring-a: 360deg; } }
+.tmux-poster:hover .tmux-play::after, .tmux-poster:focus-visible .tmux-play::after { animation: play-ring 1.35s linear 1 forwards; }
+@keyframes play-ring { 0% { --ring-a: 0deg; opacity: 1; animation-timing-function: cubic-bezier(.4, 0, .2, 1); } 66% { --ring-a: 360deg; opacity: 1; animation-timing-function: ease-out; } 100% { --ring-a: 360deg; opacity: 0; } }
 .video-modal { max-width: min(1280px, 96vw); padding: 14px; gap: 6px; border-radius: 20px; background: #05070c; border-color: #1a1f2b; }
 .video-modal [data-slot="dialog-title"], .video-modal h2 { color: #fff; font-size: 14px; padding-right: 28px; }
 .video-modal p { color: rgb(255 255 255 / .62); font-size: 12px; max-width: 90ch; }
