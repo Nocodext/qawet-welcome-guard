@@ -39,18 +39,19 @@ const GRID_TEXT = 'kChat, Mail, Calendar et kDrive s’affichent côte à côte 
 
 type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
 
-type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number };
+type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number; preview?: boolean };
 
 /**
  * Image cliquable avec lecteur : au survol (souris ou clavier) l'aperçu muet joue en boucle sur l'image, il ne se charge qu'à ce moment-là ;
  * un clic ouvre la vidéo en grand dans une modale avec le lecteur natif. Sans survol (écran tactile) : image seule, puis modale.
  */
-function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, posterHeight }: PosterProps) {
+function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, posterHeight, preview: withPreview = true }: PosterProps) {
   const preview = useRef<HTMLVideoElement>(null);
   const [armed, setArmed] = useState(false); // sources posées au premier survol seulement
   const [live, setLive] = useState(false);
 
   const start = () => {
+    if (!withPreview) return; // image sans aperçu au survol : seul le bouton lecture réagit
     // Aperçu déclenché par le visiteur lui-même (survol) et interrompu dès que la souris sort : il reste permis même avec « réduire les animations »
     // (rien ne démarre seul au défilement). La modale garde de toute façon les contrôles natifs.
     setArmed(true);
@@ -184,6 +185,7 @@ export function MosaicPlayer() {
       poster={mosaic}
       posterWidth={1800}
       posterHeight={1326}
+      preview={false}
       alt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
       mode={GRID_MODE}
       title={GRID_TITLE}
