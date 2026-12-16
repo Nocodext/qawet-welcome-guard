@@ -185,7 +185,8 @@ button, a, input { -webkit-tap-highlight-color: transparent; }
   mask-image: linear-gradient(to bottom, black, transparent 78%);
 }
 .hero-inner { position: relative; }
-h1 { max-width: 1060px; margin: 28px auto 68px; font-size: 66px; line-height: 1.06; font-weight: 650; letter-spacing: -.045em; }
+h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.06; font-weight: 650; letter-spacing: -.045em; }
+.hero h1 { margin-bottom: 120px; } /* le titre du hero respire : chaque partie de l'écran d'accueil a sa place */
 .k-mark { display: inline-block; width: .6em; height: .76em; margin-right: .02em; vertical-align: -.015em; }
 .gradient-text { background: var(--title-gradient); color: transparent; background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-description { max-width: 690px; margin: auto; font-size: 18px; line-height: 1.7; color: var(--muted-foreground); }
@@ -365,6 +366,7 @@ h1 { max-width: 1060px; margin: 28px auto 68px; font-size: 66px; line-height: 1.
   .container { width: calc(100% - 40px); }
   .hero { padding-top: calc(76px + var(--nav-space)); }
   h1 { font-size: 54px; }
+  .hero h1 { margin-bottom: 88px; }
   .workspace { grid-template-columns: 145px 1fr 230px; }
   .workspace-sidebar { padding: 18px 10px; }
   .workspace-main { padding: 16px; }
@@ -387,6 +389,7 @@ h1 { max-width: 1060px; margin: 28px auto 68px; font-size: 66px; line-height: 1.
   .nav-links .cta, .nav-links a { min-height: 40px; padding-inline: 13px; font-size: 12px; }
   .hero { padding-top: calc(56px + var(--nav-space)); }
   h1 { font-size: 40px; line-height: 1.1; margin-top: 24px; letter-spacing: -.04em; }
+  .hero h1 { margin-bottom: 56px; }
   .hero-description { font-size: 15px; }
   .hero-list { display: inline-flex; flex-direction: column; gap: 10px; margin: 18px 0 0; padding: 0; list-style: none; text-align: left; font-size: 19px; font-weight: 500; color: var(--foreground); }
 .hero-list li { display: flex; align-items: center; gap: 12px; }
