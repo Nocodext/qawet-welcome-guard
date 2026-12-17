@@ -48,7 +48,7 @@ const GRID_MODE = 'Mode « Grille intégrée »';
 const GRID_TITLE = 'Tout dans un seul onglet';
 const GRID_TEXT = 'kChat, Mail, Calendar et kDrive s’affichent côte à côte dans un onglet. Glissez une vue sur une autre pour échanger leurs places : si vous en fermez une, les autres prennent la place libérée.';
 
-type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
+type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string; preview?: boolean };
 
 type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number; preview?: boolean };
 
@@ -113,10 +113,10 @@ function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, poster
 }
 
 /** Carte à image fixe : rien ne bouge au défilement ; l'image ouvre le lecteur (voir VideoPoster), la légende la décrit. */
-function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProps) {
+function VideoCard({ clip, poster, mode, title, text, className, preview }: VideoCardProps) {
   return (
     <figure className={`tmux-card ${className}`}>
-      <VideoPoster clip={clip} poster={poster} mode={mode} title={title} text={text} />
+      <VideoPoster clip={clip} poster={poster} mode={mode} title={title} text={text} {...(preview === undefined ? {} : { preview })} />
       <figcaption>
         <span className="tmux-card-mode">{mode}</span>
         <strong>{title}</strong>
@@ -196,6 +196,7 @@ export function TuilesDetachMotion() {
         className="tmux-card--grid"
         clip={DETACHER_CLIP}
         poster={detacherPoster}
+        preview={false}
         mode="Tuile détachée"
         title="Une conversation dans sa propre fenêtre"
         text="Tirez une tuile vers le haut, jusqu’à la bande bleue au bord de l’écran : elle devient une fenêtre à part. Le navigateur se décale pour lui laisser la place, sans jamais passer dessous."
@@ -204,6 +205,7 @@ export function TuilesDetachMotion() {
         className="tmux-card--popups"
         clip={GROUPER_CLIP}
         poster={grouperPoster}
+        preview={false}
         mode="Fenêtres détachées en groupe"
         title="Détacher, déplacer, ranger, réintégrer"
         text="Les fenêtres se rangent en grille à droite du navigateur. Déplacez-les toutes d’un seul geste, écartez-en quelques-unes, puis « Ranger » les remet en place. Déposez le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine."
