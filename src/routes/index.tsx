@@ -19,6 +19,7 @@ import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
 import { Steps } from "@/components/steps";
+import dossiersGlisser from "@/assets/qawet-dossiers-glisser.png";
 import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
@@ -256,18 +257,14 @@ function Index() {
                   Glissez vos tâches et dossiers à la bonne place. Un séparateur bleu indique où la
                   ligne se posera. Le même ordre dans kTodos, Mail et Calendar.
                 </p>
-                <div className="feature-visual">
-                  <div className="mini-stack">
-                    <div className="mini-task">
-                      <GripVertical />
-                      Projet web
-                    </div>
-                    <div className="reorder-line" />
-                    <div className="mini-task">
-                      <GripVertical />À traiter cette semaine
-                    </div>
-                  </div>
-                </div>
+                <img
+                  className="feature-shot"
+                  src={dossiersGlisser}
+                  width="340"
+                  height="440"
+                  loading="lazy"
+                  alt="Capture « Dossiers Mail » : le dossier Documentation est tenu par sa poignée et glissé entre Assurances et Événements ; une ligne bleue indique où il se posera."
+                />
               </article>
             </div>
           </div>

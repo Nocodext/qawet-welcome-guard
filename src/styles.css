@@ -275,6 +275,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .feature-card h3 { font-size: 20px; letter-spacing: -.02em; margin: 21px 0 10px; }
 .feature-card p { color: var(--muted-foreground); font-size: 13px; line-height: 1.8; margin: 0; }
 .feature-visual { height: 132px; margin-top: 24px; background: linear-gradient(145deg, var(--secondary), var(--accent)); border: 1px solid var(--border); border-radius: 14px; display: flex; justify-content: center; align-items: center; gap: 15px; overflow: hidden; }
+.feature-shot { display: block; width: 100%; max-width: 340px; height: auto; margin: 24px auto 0; border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--browser-shadow); }
 .mini-task { display: flex; align-items: center; gap: 9px; font-size: 11px; background: var(--background); padding: 11px 15px; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px oklch(.28 .03 265 / .05); }
 .mini-task svg { width: 14px; color: var(--primary); }
 .mini-stack { display: grid; gap: 6px; width: 80%; }
