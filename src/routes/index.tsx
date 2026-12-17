@@ -269,8 +269,8 @@ function Index() {
                   <span className="feature-shot-glow" aria-hidden="true" />
                   {/* Flèche esquissée : le dossier part vers la ligne bleue (se redessine en boucle) */}
                   <svg className="feature-shot-arrow" viewBox="0 0 328 290" aria-hidden="true" focusable="false">
-                    <path className="feature-shot-arrow-stem" pathLength="1" d="M 60 66 C 14 70 8 116 52 129" />
-                    <path className="feature-shot-arrow-head" d="M 41 121 L 53 129 L 40 135" />
+                    <path className="feature-shot-arrow-stem" pathLength="1" d="M 22 43 Q 12 87 44 129" />
+                    <path className="feature-shot-arrow-head" d="M 42.7 118 L 44 129 L 33.9 124.7" />
                   </svg>
                 </div>
               </article>
