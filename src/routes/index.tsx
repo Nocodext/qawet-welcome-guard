@@ -11,6 +11,7 @@ import {
   LockKeyhole,
   MessageSquare,
   MousePointer2,
+  Palette,
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
@@ -20,7 +21,7 @@ import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
 import { Steps } from "@/components/steps";
 import dossiersGlisser from "@/assets/qawet-dossiers-glisser.png";
-import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
+import { IconesShot, MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
 import tuilesCard from "@/assets/qawet-conversations-tuiles-card.webp";
@@ -247,7 +248,7 @@ function Index() {
                 Qawet complète vos habitudes dans kSuite. Il ne vous demande pas de les changer.
               </p>
             </div>
-            <div className="feature-grid feature-grid--single">
+            <div className="feature-grid feature-grid--pair">
               <article className="feature-card">
                 <div className="feature-icon">
                   <GripVertical size={20} />
@@ -273,6 +274,17 @@ function Index() {
                     <path className="feature-shot-arrow-head" d="M 42.7 118 L 44 129 L 33.9 124.7" />
                   </svg>
                 </div>
+              </article>
+              <article className="feature-card">
+                <div className="feature-icon">
+                  <Palette size={20} />
+                </div>
+                <h3>Icône et couleur des dossiers Mail</h3>
+                <p>
+                  Cliquez l’icône d’un dossier : un panneau propose une couleur et près de cent
+                  icônes, en contour ou en plein. Vos dossiers se reconnaissent d’un coup d’œil.
+                </p>
+                <IconesShot />
               </article>
             </div>
           </div>

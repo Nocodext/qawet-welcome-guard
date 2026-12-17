@@ -269,6 +269,9 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .features { background: var(--secondary); border-block: 1px solid var(--border); }
 .feature-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 24px; }
 .feature-grid--single { grid-template-columns: minmax(0, 560px); justify-content: center; }
+.feature-grid--pair { grid-template-columns: repeat(2, minmax(0, 560px)); justify-content: center; }
+.feature-video { max-width: 500px; margin: 24px auto 0; }
+.feature-video .tmux-poster { border-radius: 14px; }
 .feature-card { min-width: 0; padding: 30px; background: var(--background); border: 1px solid var(--border); border-radius: 20px; box-shadow: 0 2px 4px oklch(.28 .03 265 / .025); transition: transform .25s ease, box-shadow .25s ease, border-color .25s ease; }
 .feature-card:hover { transform: translateY(-3px); border-color: color-mix(in oklab, var(--primary) 20%, var(--border)); box-shadow: var(--soft-shadow); }
 .feature-icon { width: 42px; height: 42px; color: var(--primary); background: linear-gradient(145deg, var(--accent), var(--background)); border: 1px solid color-mix(in oklab, var(--primary) 12%, var(--border)); border-radius: 12px; display: grid; place-items: center; box-shadow: 0 4px 12px oklch(.52 .19 254 / .08); }

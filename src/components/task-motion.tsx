@@ -15,6 +15,9 @@ import detacherWebm from '@/assets/qawet-detacher.webm';
 import detacherMp4 from '@/assets/qawet-detacher.mp4';
 import grouperWebm from '@/assets/qawet-grouper.webm';
 import grouperMp4 from '@/assets/qawet-grouper.mp4';
+import iconesWebm from '@/assets/qawet-icones-dossiers.webm';
+import iconesMp4 from '@/assets/qawet-icones-dossiers.mp4';
+import iconesPoster from '@/assets/qawet-icones-dossiers-poster.jpg';
 import taskPoster from '@/assets/qawet-kchat-ktodos-poster.jpg';
 import gotoPoster from '@/assets/qawet-ktodos-goto-poster.jpg';
 import mosaic from '@/assets/qawet-mosaique.webp';
@@ -43,6 +46,9 @@ const DETACHER_ALT = 'Animation « Détacher une tuile » : on tire une tuile de
 const DETACHER_CLIP: Clip = { webm: detacherWebm, mp4: detacherMp4, alt: DETACHER_ALT, width: 2112, height: 1320 };
 const GROUPER_ALT = 'Animation « Fenêtres détachées en groupe » : quatre tuiles sont détachées l’une après l’autre et se rangent en grille 2×2 à droite du navigateur ; on déplace tout le groupe d’un geste vers la gauche, on écarte deux fenêtres, le bouton « Ranger » les ramène à leur place dans le groupe, puis on dépose le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine.';
 const GROUPER_CLIP: Clip = { webm: grouperWebm, mp4: grouperMp4, alt: GROUPER_ALT, width: 2048, height: 858 };
+
+const ICONES_ALT = 'Animation « Icône et couleur d’un dossier » : dans la barre latérale de Mail, on clique l’icône du dossier Comptabilité, on choisit la couleur jaune et l’icône calculatrice en style plein ; le dossier Finance reçoit une icône euro bleue en contour ; puis on glisse Comptabilité vers le haut, une ligne bleue marque la nouvelle place, juste après Équipe.';
+const ICONES_CLIP: Clip = { webm: iconesWebm, mp4: iconesMp4, alt: ICONES_ALT, width: 1000, height: 1122 };
 
 const GRID_MODE = 'Mode « Grille intégrée »';
 const GRID_TITLE = 'Tout dans un seul onglet';
@@ -191,5 +197,20 @@ export function MosaicPlayer() {
       title={GRID_TITLE}
       text={GRID_TEXT}
     />
+  );
+}
+
+/** Capture du sélecteur d'icône des dossiers Mail ; un clic ouvre la vidéo (même lecteur que les autres animations). */
+export function IconesShot() {
+  return (
+    <div className="feature-video">
+      <VideoPoster
+        clip={ICONES_CLIP}
+        poster={iconesPoster}
+        mode="Dossiers Mail"
+        title="Icône et couleur d’un dossier"
+        text="Cliquez l’icône d’un dossier : choisissez une couleur et une icône, en contour ou en plein. Glissez ensuite le dossier où vous voulez."
+      />
+    </div>
   );
 }
