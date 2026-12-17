@@ -246,10 +246,15 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .demo-task small { display: block; color: var(--muted-foreground); font-size: 9px; margin-top: 5px; }
 .demo-task.done span { text-decoration: line-through; color: var(--muted-foreground); }
 .source-link { font-size: 9px; color: var(--primary); margin: 5px 0; display: flex; gap: 4px; align-items: center; }
-.steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 35px; margin: 46px auto 0; max-width: 1040px; }
-.step-number { font-size: 12px; font-weight: 650; width: 28px; height: 28px; background: var(--warm-soft); color: var(--warm); display: grid; place-items: center; border-radius: 50%; margin-bottom: 14px; }
-.steps h3 { font-size: 15px; line-height: 1.5; margin: 0 0 8px; }
-.steps p { font-size: 12px; line-height: 1.7; color: var(--muted-foreground); margin: 0; }
+.steps { --steps-gap: 36px; position: relative; display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--steps-gap); margin: 64px auto 0; max-width: 1040px; padding: 40px 36px 30px; border: 1px solid var(--border); border-radius: 22px; background: color-mix(in oklab, var(--secondary) 55%, var(--background)); box-shadow: 0 10px 34px oklch(.28 .03 265 / .06); }
+/* Légende posée sur le filet du haut, comme celle d'un fieldset */
+.steps-legend { position: absolute; top: 0; left: 30px; transform: translateY(-50%); padding: 3px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--background); font-size: 11px; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--primary); }
+.steps > div { position: relative; }
+/* Filet entre deux pastilles : la lecture va d'une étape à la suivante */
+.steps > div:not(:last-of-type)::after { content: ""; position: absolute; top: 18px; left: 48px; right: calc(-1 * var(--steps-gap) + 10px); height: 1px; background: linear-gradient(90deg, color-mix(in oklab, var(--warm) 45%, transparent), color-mix(in oklab, var(--warm) 8%, transparent)); }
+.step-number { position: relative; z-index: 1; font-size: 14px; font-weight: 700; width: 36px; height: 36px; background: var(--warm-soft); color: var(--warm); display: grid; place-items: center; border-radius: 50%; margin-bottom: 16px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--warm) 10%, transparent); }
+.steps h3 { font-size: 16px; line-height: 1.45; letter-spacing: -.015em; margin: 0 0 8px; }
+.steps p { font-size: 13px; line-height: 1.7; color: var(--muted-foreground); margin: 0; }
 
 .mosaic-section .capture-wrap { max-width: 1000px; margin-top: 0; }
 .features { background: var(--secondary); border-block: 1px solid var(--border); }
@@ -440,9 +445,10 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .create-task { margin-left: 0; }
   .create-task button { font-size: 10px; padding-inline: 8px; }
   .message-input { display: none; }
-  .steps { grid-template-columns: 1fr; gap: 22px; }
-  .steps > div { display: grid; grid-template-columns: 30px 1fr; column-gap: 10px; }
-  .step-number { grid-row: span 2; }
+  .steps { grid-template-columns: 1fr; gap: 24px; padding: 34px 20px 24px; }
+  .steps > div { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; }
+  .steps > div:not(:last-of-type)::after { display: none; }
+  .step-number { grid-row: span 2; margin-bottom: 0; }
   .feature-grid { grid-template-columns: 1fr; }
   .task-compare { grid-template-columns: 1fr; }
   .task-pair { grid-template-columns: 1fr; gap: 36px; }

@@ -197,7 +197,8 @@ function Index() {
             <div className="task-compare">
               <TaskMotion />
             </div>
-            <div className="steps">
+            <div className="steps" role="group" aria-label="En trois gestes">
+              <span className="steps-legend" aria-hidden="true">En trois gestes</span>
               <div>
                 <span className="step-number">1</span>
                 <h3>
@@ -241,7 +242,8 @@ function Index() {
               </p>
             </div>
             <TmuxMotion />
-            <div className="steps">
+            <div className="steps" role="group" aria-label="En trois gestes">
+              <span className="steps-legend" aria-hidden="true">En trois gestes</span>
               <div>
                 <span className="step-number">1</span>
                 <h3>
