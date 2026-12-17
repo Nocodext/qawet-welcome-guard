@@ -19,7 +19,7 @@ import { ZoomImage } from "@/components/zoom-image";
 import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
-import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesGrid, TuilesRows } from "@/components/task-motion";
+import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
 import tuilesCard from "@/assets/qawet-conversations-tuiles-card.webp";
@@ -149,52 +149,6 @@ function Index() {
               <p>
                 Un message direct s’ouvre dans une petite fenêtre flottante, par-dessus le canal que
                 vous suivez. Répondez à un collègue sans perdre le fil.
-              </p>
-            </div>
-            <TuilesGrid
-              lead={
-                <figure className="tmux-card tuiles-cell tuiles-lead">
-                  <ZoomImage
-                    className="tuiles-figure"
-                    title="Conversations en tuiles"
-                    description="Capture complète : le canal suivi, avec deux messages directs ouverts en petites fenêtres."
-                    fullSrc={tuilesFull}
-                    fullWidth={1067}
-                    fullHeight={1177}
-                    fullAlt="Capture complète « Conversations en tuiles » : le canal de discussion avec deux fenêtres de messages directs flottantes."
-                  >
-                    <img
-                      src={tuilesCard}
-                      width="1072"
-                      height="535"
-                      loading="lazy"
-                      alt="Capture « Conversations en tuiles » : deux fenêtres de messages directs flottantes au-dessus du canal que vous suivez."
-                    />
-                  </ZoomImage>
-                  <figcaption>
-                    <span className="tmux-card-mode">Conversations en tuiles</span>
-                    <strong>Deux conversations par-dessus le canal</strong>
-                    <p>Un message direct s’ouvre en tuile, au-dessus de ce que vous lisez. Répondez, puis reprenez le fil du canal.</p>
-                    <span className="tmux-card-tag">Aperçu illustratif</span>
-                  </figcaption>
-                </figure>
-              }
-            />
-          </div>
-        </section>
-
-        {/* Comparaison de dispositions : mêmes démos que la section au-dessus, en lignes alternées (image à gauche puis à droite). À retirer après choix. */}
-        <section className="section tuiles-section" id="tuiles-bis">
-          <div className="container">
-            <div className="section-heading">
-              <span className="kicker">Power Feature 02 bis · Conversations en tuiles</span>
-              <h2>
-                Répondez sans quitter
-                <br />
-                <span className="gradient-text">la conversation en cours.</span>
-              </h2>
-              <p>
-                Même contenu que la section au-dessus, en quatre lignes : une par visuel, l’image à gauche puis à droite.
               </p>
             </div>
             <TuilesRows

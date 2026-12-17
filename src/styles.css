@@ -298,10 +298,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .video-modal [data-slot="dialog-title"], .video-modal h2 { color: #fff; font-size: 14px; padding-right: 28px; }
 .video-modal p { color: rgb(255 255 255 / .62); font-size: 12px; max-width: 90ch; }
 .video-modal-player { display: block; width: 100%; height: auto; max-height: 78vh; margin-top: 8px; border-radius: 12px; background: #000; }
-.tuiles-video { max-width: 720px; margin: 48px auto 0; }
-.tuiles-detach { margin-top: 48px; }
-/* Section « Conversations en tuiles » : bande 2×2, chaque cellule a le même cadre (les formats différents sont centrés, sans recadrage) */
-/* Variante en lignes : image et texte alternés, chaque visuel garde son format */
+/* Section « Conversations en tuiles » : une ligne par visuel, image et texte alternés, chaque visuel garde son format */
 .tuiles-rows { display: flex; flex-direction: column; gap: 72px; max-width: 1200px; margin: 56px auto 0; }
 .tuiles-row { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 48px; align-items: center; }
 .tuiles-row:nth-child(even) { grid-template-columns: minmax(0, 1fr) minmax(0, 1.5fr); }
@@ -310,10 +307,6 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .tuiles-row-text { display: flex; flex-direction: column; align-items: flex-start; gap: 8px; }
 .tuiles-row-text strong { font-size: 22px; letter-spacing: -.02em; }
 .tuiles-row-text p { margin: 0; font-size: 15px; line-height: 1.7; color: var(--muted-foreground); }
-.tuiles-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px 28px; max-width: 1200px; margin: 48px auto 0; align-items: start; }
-.tuiles-cell .tmux-poster, .tuiles-lead .tuiles-figure { display: block; aspect-ratio: 16 / 10; }
-.tuiles-cell .tmux-poster img { width: 100%; height: 100%; object-fit: contain; }
-.tuiles-lead .tuiles-figure img { width: 100%; height: 100%; object-fit: contain; }
 .tmux-cards { display: grid; grid-template-columns: minmax(0, 1.51fr) minmax(0, 2.39fr); gap: 28px; max-width: 1200px; margin: 0 auto; align-items: start; }
 .tmux-card { margin: 0; }
 .tmux-card figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; padding: 18px 4px 0; }
@@ -453,7 +446,6 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .task-compare { grid-template-columns: 1fr; }
   .task-pair { grid-template-columns: 1fr; gap: 36px; }
   .tmux-cards { grid-template-columns: 1fr; gap: 36px; }
-  .tuiles-grid { grid-template-columns: 1fr; gap: 36px; }
   .tuiles-rows { gap: 48px; }
   .tuiles-row, .tuiles-row:nth-child(even) { grid-template-columns: 1fr; gap: 20px; }
   .tuiles-row:nth-child(even) .tuiles-row-media { order: 0; }

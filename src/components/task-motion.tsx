@@ -183,17 +183,7 @@ const TUILES_DEMOS: TuilesDemo[] = [
     text: 'Les fenêtres se rangent en grille à droite du navigateur. Déplacez-les toutes d’un seul geste, écartez-en quelques-unes, puis « Ranger » les remet en place. Déposez le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine.' },
 ];
 
-/** Section « Conversations en tuiles » : bande 2×2 — la capture (passée en `lead`) puis les trois démos, chacune avec sa légende. */
-export function TuilesGrid({ lead }: { lead: ReactNode }) {
-  return (
-    <div className="tuiles-grid">
-      {lead}
-      {TUILES_DEMOS.map((d) => <VideoCard key={d.title} className="tuiles-cell" clip={d.clip} poster={d.poster} preview={false} mode={d.mode} title={d.title} text={d.text} />)}
-    </div>
-  );
-}
-
-/** Variante en lignes : une ligne par visuel, image et texte alternés (image à gauche, puis à droite…). `lead` : la capture et sa légende. */
+/** Section « Conversations en tuiles » : une ligne par visuel, image et texte alternés (image à gauche, puis à droite…). `lead` : la capture et sa légende. */
 export function TuilesRows({ lead }: { lead: { media: ReactNode; mode: string; title: string; text: string } }) {
   const rows: { key: string; media: ReactNode; mode: string; title: string; text: string }[] = [
     { key: 'capture', ...lead },
