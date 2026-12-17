@@ -252,9 +252,15 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .steps > div { position: relative; }
 /* Pipe vertical entre deux étapes (sous la rangée des pastilles, que les flèches traversent) */
 .steps > div:not(:last-of-type)::after { content: ""; position: absolute; top: 56px; bottom: 2px; right: calc(-0.5 * var(--steps-gap)); width: 1px; background: var(--border); }
-/* Flèche courbe d'une pastille à la suivante (tirets, tête en bout) : elle passe dans la rangée des pastilles, au-dessus du texte */
-.steps > div:not(:last-of-type)::before { content: ""; position: absolute; z-index: 0; top: -10px; height: 34px; left: 50px; right: calc(-1 * var(--steps-gap) + 2px); pointer-events: none;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12'%3E%3Cpath d='M2 1.5 L9 7 M9 7 L1.5 8.5' fill='none' stroke='%23E8683A' stroke-opacity='.7' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") right 0 bottom 4px / 12px 12px no-repeat, url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='34' viewBox='0 0 100 34' preserveAspectRatio='none'%3E%3Cpath d='M0 28 Q50 -16 100 28' fill='none' stroke='%23E8683A' stroke-opacity='.55' stroke-width='1.5' stroke-linecap='round' stroke-dasharray='4 4' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E") 0 0 / calc(100% - 8px) 100% no-repeat; }
+.step-arrow { position: absolute; z-index: 0; top: -10px; left: 50px; right: calc(-1 * var(--steps-gap) + 2px); width: calc(100% - 50px + var(--steps-gap) - 2px); height: 34px; overflow: visible; pointer-events: none; }
+/* Flèche esquissée : trait plein, deux passes décalées ; elle se dessine une fois, quand le panneau entre à l'écran */
+.step-arrow .draw { fill: none; stroke: var(--warm); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; stroke-opacity: .75; stroke-dasharray: 1; stroke-dashoffset: 0; }
+.step-arrow .draw--echo { stroke-width: 1; stroke-opacity: .4; }
+.steps[data-armed] .step-arrow .draw { stroke-dashoffset: 1; }
+.steps[data-drawn] .step-arrow .draw { animation: step-draw .8s cubic-bezier(.4, 0, .2, 1) forwards; animation-delay: calc(var(--i, 0) * .85s); }
+.steps[data-drawn] .step-arrow .draw--echo { animation-duration: .95s; animation-delay: calc(var(--i, 0) * .85s + .08s); }
+.steps[data-drawn] .step-arrow .draw--head { animation-duration: .25s; animation-delay: calc(var(--i, 0) * .85s + .72s); }
+@keyframes step-draw { to { stroke-dashoffset: 0; } }
 .step-number { position: relative; z-index: 1; font-size: 14px; font-weight: 700; width: 36px; height: 36px; background: var(--warm-soft); color: var(--warm); display: grid; place-items: center; border-radius: 50%; margin-bottom: 16px; box-shadow: 0 0 0 4px color-mix(in oklab, var(--warm) 10%, transparent); }
 .steps h3 { font-size: 16px; line-height: 1.45; letter-spacing: -.015em; margin: 0 0 8px; }
 .steps p { font-size: 13px; line-height: 1.7; color: var(--muted-foreground); margin: 0; }
@@ -450,7 +456,7 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   .message-input { display: none; }
   .steps { grid-template-columns: 1fr; gap: 24px; padding: 34px 20px 24px; }
   .steps > div { display: grid; grid-template-columns: 36px 1fr; column-gap: 14px; }
-  .steps > div:not(:last-of-type)::after, .steps > div:not(:last-of-type)::before { display: none; }
+  .steps > div:not(:last-of-type)::after, .step-arrow { display: none; }
   .step-number { grid-row: span 2; margin-bottom: 0; }
   .feature-grid { grid-template-columns: 1fr; }
   .task-compare { grid-template-columns: 1fr; }
