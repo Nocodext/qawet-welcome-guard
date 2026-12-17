@@ -263,10 +263,15 @@ function Index() {
                     width="328"
                     height="290"
                     loading="lazy"
-                    alt="Capture « Dossiers Mail » : le dossier Projets est tenu par sa poignée ; une ligne bleue lumineuse, entre Équipe et Réunions, indique où il se posera."
+                    alt="Capture « Dossiers Mail » : le dossier Projets est tenu par sa poignée ; une ligne bleue lumineuse, entre Réunions et INBOX, indique où il se posera."
                   />
                   {/* Seule la ligne bleue pulse : le reste de l'image est immobile */}
                   <span className="feature-shot-glow" aria-hidden="true" />
+                  {/* Flèche esquissée : le dossier part vers la ligne bleue (se redessine en boucle) */}
+                  <svg className="feature-shot-arrow" viewBox="0 0 328 290" aria-hidden="true" focusable="false">
+                    <path className="feature-shot-arrow-stem" pathLength="1" d="M 60 66 C 14 70 8 116 52 129" />
+                    <path className="feature-shot-arrow-head" d="M 41 121 L 53 129 L 40 135" />
+                  </svg>
                 </div>
               </article>
             </div>
