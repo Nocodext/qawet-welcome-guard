@@ -1,6 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import {
-  ArrowRight,
   ArrowUpRight,
   Ban,
   Check,
@@ -247,49 +246,7 @@ function Index() {
                 Qawet complète vos habitudes dans kSuite. Il ne vous demande pas de les changer.
               </p>
             </div>
-            <div className="feature-grid">
-              <article className="feature-card">
-                <div className="feature-icon">
-                  <ListTodo size={20} />
-                </div>
-                <h3>kTodos partout dans kSuite</h3>
-                <p>
-                  Le panneau Tâches n’existe que dans Mail et Calendar. Qawet l’ajoute dans la barre
-                  latérale de kSuite et en haut de kChat. Mêmes tâches, mêmes agendas.
-                </p>
-                <div className="feature-visual">
-                  <div className="mini-task">
-                    <ListTodo />
-                    Mes tâches
-                  </div>
-                  <ArrowRight size={18} className="text-muted-foreground" />
-                  <div className="mini-task">
-                    <Check />
-                    Dans kSuite
-                  </div>
-                </div>
-              </article>
-              <article className="feature-card">
-                <div className="feature-icon">
-                  <MessageSquare size={20} />
-                </div>
-                <h3>Le contexte, toujours à portée</h3>
-                <p>
-                  Chaque tâche garde le lien vers son message d’origine. Les passages liés à une
-                  tâche en cours restent discrètement soulignés dans kChat.
-                </p>
-                <div className="feature-visual">
-                  <div className="mini-stack">
-                    <div className="mini-task">
-                      <span className="selected-text">Préparer la maquette pour vendredi</span>
-                    </div>
-                    <div className="mini-task">
-                      <ArrowUpRight />
-                      Retrouver le message d’origine
-                    </div>
-                  </div>
-                </div>
-              </article>
+            <div className="feature-grid feature-grid--single">
               <article className="feature-card">
                 <div className="feature-icon">
                   <GripVertical size={20} />
