@@ -263,7 +263,7 @@ function Index() {
                     width="328"
                     height="290"
                     loading="lazy"
-                    alt="Capture « Dossiers Mail » : le dossier Projets est tenu par sa poignée ; une ligne bleue lumineuse, juste au-dessus de lui et sous Newsletters, indique où il se posera."
+                    alt="Capture « Dossiers Mail » : le dossier Projets est tenu par sa poignée ; une ligne bleue lumineuse, entre Équipe et Réunions, indique où il se posera."
                   />
                   {/* Seule la ligne bleue pulse : le reste de l'image est immobile */}
                   <span className="feature-shot-glow" aria-hidden="true" />

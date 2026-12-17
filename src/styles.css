@@ -277,8 +277,10 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .feature-visual { height: 132px; margin-top: 24px; background: linear-gradient(145deg, var(--secondary), var(--accent)); border: 1px solid var(--border); border-radius: 14px; display: flex; justify-content: center; align-items: center; gap: 15px; overflow: hidden; }
 .feature-shot { position: relative; width: 100%; max-width: 328px; margin: 24px auto 0; border: 1px solid var(--border); border-radius: 14px; overflow: hidden; box-shadow: var(--browser-shadow); }
 .feature-shot img { display: block; width: 100%; height: auto; }
-/* Ligne bleue de dépôt (rangée 25 px sur 290 de l'image) : un halo qui pulse par-dessus, le reste de l'image ne bouge pas */
-.feature-shot-glow { position: absolute; left: 4.3%; width: 90.5%; top: calc(25 / 290 * 100%); height: 2px; border-radius: 2px; background: #1e8de6; box-shadow: 0 0 5px 0 rgb(30 141 230 / .6); animation: shot-glow 1.6s ease-in-out infinite alternate; pointer-events: none; }
+/* Ligne bleue de dépôt (entre Équipe et Réunions, rangée 100 px sur 290 de l'image ; l'image ne contient plus de ligne bleue) : un halo qui pulse par-dessus, le reste de l'image ne bouge pas */
+.feature-shot-glow { position: absolute; left: 4.3%; width: 90.5%; top: calc(100 / 290 * 100%); height: 2px; border-radius: 2px; background: #1e8de6; box-shadow: 0 0 5px 0 rgb(30 141 230 / .6); animation: shot-glow 1.6s ease-in-out infinite alternate; pointer-events: none; }
+/* point d'ancrage à gauche de la ligne */
+.feature-shot-glow::before { content: ''; position: absolute; left: -4px; top: -3px; width: 8px; height: 8px; border-radius: 50%; background: #1e8de6; }
 @keyframes shot-glow { from { opacity: .5; box-shadow: 0 0 2px 0 rgb(30 141 230 / .3); } to { opacity: 1; box-shadow: 0 0 6px 1px rgb(30 141 230 / .8), 0 0 12px 1px rgb(30 141 230 / .3); } }
 @media (prefers-reduced-motion: reduce) { .feature-shot-glow { animation: none; } }
 .mini-task { display: flex; align-items: center; gap: 9px; font-size: 11px; background: var(--background); padding: 11px 15px; border: 1px solid var(--border); border-radius: 8px; box-shadow: 0 4px 12px oklch(.28 .03 265 / .05); }
