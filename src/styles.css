@@ -279,6 +279,9 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .zoom-scroll--actual .zoom-toggle .annot-figure img { max-width: none; max-height: none; }
 .task-compare { max-width: 1200px; margin: 0 auto; }
 .task-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; align-items: start; }
+/* Les deux démos « Tâches » ont le même cadre (rapport intermédiaire) : les marges des images, vides sur les bords, absorbent le léger recadrage */
+.task-pair .tmux-poster { aspect-ratio: 81 / 64; }
+.task-pair .tmux-poster img { height: 100%; object-fit: cover; }
 .tmux-poster { position: relative; display: block; width: 100%; padding: 0; border: 0; border-radius: 20px; overflow: hidden; background: var(--secondary); box-shadow: 0 0 0 1px oklch(.28 .03 265 / .14), 0 6px 18px oklch(.28 .03 265 / .12), 0 28px 60px -14px oklch(.28 .03 265 / .36); cursor: pointer; }
 .tmux-poster img { display: block; width: 100%; height: auto; }
 .tmux-poster:focus-visible { outline: 2px solid var(--ring); outline-offset: 3px; }
