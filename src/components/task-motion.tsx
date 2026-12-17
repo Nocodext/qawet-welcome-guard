@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { Play } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import webm from '@/assets/qawet-kchat-ktodos.webm';
@@ -173,27 +173,22 @@ export function TmuxMotion() {
   );
 }
 
-export function TuilesMotion() {
+/** Section « Conversations en tuiles » : bande 2×2 — la capture (passée en `lead`) puis les trois démos, chacune avec sa légende. */
+export function TuilesGrid({ lead }: { lead: ReactNode }) {
   return (
-    <div className="tuiles-video">
+    <div className="tuiles-grid">
+      {lead}
       <VideoCard
-        className="task-card"
+        className="tuiles-cell"
         clip={TUILES_CLIP}
         poster={tuilesPoster}
+        preview={false}
         mode="Conversations en tuiles"
         title="Ouvrir, ranger, déplacer, fermer"
         text="Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic."
       />
-    </div>
-  );
-}
-
-/** Suite de la section « Conversations en tuiles » : sortir les tuiles de la page, seules puis en groupe. */
-export function TuilesDetachMotion() {
-  return (
-    <div className="tmux-cards tuiles-detach">
       <VideoCard
-        className="tmux-card--grid"
+        className="tuiles-cell"
         clip={DETACHER_CLIP}
         poster={detacherPoster}
         preview={false}
@@ -202,7 +197,7 @@ export function TuilesDetachMotion() {
         text="Tirez une tuile vers le haut, jusqu’à la bande bleue au bord de l’écran : elle devient une fenêtre à part. Le navigateur se décale pour lui laisser la place, sans jamais passer dessous."
       />
       <VideoCard
-        className="tmux-card--popups"
+        className="tuiles-cell"
         clip={GROUPER_CLIP}
         poster={grouperPoster}
         preview={false}
@@ -210,49 +205,6 @@ export function TuilesDetachMotion() {
         title="Détacher, déplacer, ranger, réintégrer"
         text="Les fenêtres se rangent en grille à droite du navigateur. Déplacez-les toutes d’un seul geste, écartez-en quelques-unes, puis « Ranger » les remet en place. Déposez le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine."
       />
-    </div>
-  );
-}
-
-type ShowItem = { id: string; clip: Clip; poster: string; label: string; mode: string; title: string; text: string };
-const TUILES_ITEMS: ShowItem[] = [
-  { id: 'tuiles', clip: TUILES_CLIP, poster: tuilesPoster, label: 'Ouvrir et ranger', mode: 'Conversations en tuiles', title: 'Ouvrir, ranger, déplacer, fermer',
-    text: 'Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic.' },
-  { id: 'detacher', clip: DETACHER_CLIP, poster: detacherPoster, label: 'Détacher', mode: 'Tuile détachée', title: 'Une conversation dans sa propre fenêtre',
-    text: 'Tirez une tuile vers le haut, jusqu’à la bande bleue au bord de l’écran : elle devient une fenêtre à part. Le navigateur se décale pour lui laisser la place, sans jamais passer dessous.' },
-  { id: 'grouper', clip: GROUPER_CLIP, poster: grouperPoster, label: 'Grouper', mode: 'Fenêtres détachées en groupe', title: 'Détacher, déplacer, ranger, réintégrer',
-    text: 'Les fenêtres se rangent en grille à droite du navigateur. Déplacez-les toutes d’un seul geste, écartez-en quelques-unes, puis « Ranger » les remet en place. Déposez le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine.' },
-];
-
-/**
- * Variante « onglets » de la section « Conversations en tuiles » : une liste à gauche (une entrée par démo, l'active est mise en avant) et la vidéo
- * choisie en grand à droite, avec sa légende dessous et des points. Une seule vidéo à la fois : chaque démo garde son format, la légende reste lisible.
- */
-export function TuilesShowcase() {
-  const [active, setActive] = useState(0);
-  const item = TUILES_ITEMS[active] ?? TUILES_ITEMS[0]!;
-  return (
-    <div className="showcase">
-      <div className="showcase-nav" role="tablist" aria-label="Démos des conversations en tuiles" aria-orientation="vertical">
-        {TUILES_ITEMS.map((it, i) => (
-          <button key={it.id} type="button" role="tab" id={`showcase-tab-${it.id}`} aria-selected={i === active} aria-controls="showcase-panel" tabIndex={i === active ? 0 : -1}
-            className="showcase-tab" onClick={() => setActive(i)}>
-            <span className="showcase-tab-label">{it.label}</span>
-            <span className="showcase-tab-mode">{it.mode}</span>
-          </button>
-        ))}
-      </div>
-      <figure className="showcase-stage" id="showcase-panel" role="tabpanel" aria-labelledby={`showcase-tab-${item.id}`}>
-        <VideoPoster key={item.id} clip={item.clip} poster={item.poster} mode={item.mode} title={item.title} text={item.text} preview={false} />
-        <figcaption>
-          <strong>{item.title}</strong>
-          <p>{item.text}</p>
-          <span className="tmux-card-tag">Aperçu illustratif</span>
-        </figcaption>
-        <div className="showcase-dots" aria-hidden="true">
-          {TUILES_ITEMS.map((it, i) => <button key={it.id} type="button" tabIndex={-1} data-on={i === active ? '' : undefined} onClick={() => setActive(i)} />)}
-        </div>
-      </figure>
     </div>
   );
 }
