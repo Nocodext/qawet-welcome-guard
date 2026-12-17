@@ -19,7 +19,7 @@ import { ZoomImage } from "@/components/zoom-image";
 import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
-import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesMotion } from "@/components/task-motion";
+import { MosaicPlayer, TaskMotion, TmuxMotion, TuilesDetachMotion, TuilesMotion } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
 import tuilesCard from "@/assets/qawet-conversations-tuiles-card.webp";
@@ -174,6 +174,7 @@ function Index() {
               </p>
             </div>
             <TuilesMotion />
+            <TuilesDetachMotion />
           </div>
         </section>
 

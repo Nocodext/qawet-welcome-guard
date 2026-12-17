@@ -11,12 +11,18 @@ import popupsWebm from '@/assets/qawet-tmux-popups.webm';
 import popupsMp4 from '@/assets/qawet-tmux-popups.mp4';
 import tuilesWebm from '@/assets/qawet-tuiles.webm';
 import tuilesMp4 from '@/assets/qawet-tuiles.mp4';
+import detacherWebm from '@/assets/qawet-detacher.webm';
+import detacherMp4 from '@/assets/qawet-detacher.mp4';
+import grouperWebm from '@/assets/qawet-grouper.webm';
+import grouperMp4 from '@/assets/qawet-grouper.mp4';
 import taskPoster from '@/assets/qawet-kchat-ktodos-poster.jpg';
 import gotoPoster from '@/assets/qawet-ktodos-goto-poster.jpg';
 import mosaic from '@/assets/qawet-mosaique.webp';
 import gridPoster from '@/assets/qawet-tmux-grille-poster.jpg';
 import popupsPoster from '@/assets/qawet-tmux-popups-poster.jpg';
 import tuilesPoster from '@/assets/qawet-tuiles-poster.jpg';
+import detacherPoster from '@/assets/qawet-detacher-poster.jpg';
+import grouperPoster from '@/assets/qawet-grouper-poster.jpg';
 
 const ALT = 'Animation « kChat message → kTodos » : un texte est sélectionné dans un message kChat, devient une tâche kTodos, puis on retrouve le message d’origine.';
 const GRID_ALT = 'Animation « Grille tmux » : kSuite Mail, puis kChat, Mail, Calendar et kDrive s’affichent en grille 2×2 ; on permute deux vues, on en ferme une, une autre prend la place libre, puis on revient à kSuite.';
@@ -32,6 +38,11 @@ const GRID_CLIP: Clip = { webm: gridWebm, mp4: gridMp4, alt: GRID_ALT, width: 12
 
 const TUILES_ALT = 'Animation « Conversations en tuiles » : on clique trois messages directs, qui s’ouvrent en tuiles par-dessus la page ; on réduit puis on déplie une tuile, on passe le thème en sombre depuis les réglages Qawet, puis on le remet en clair, on fait glisser des tuiles à l’horizontale, puis on les ferme.';
 const TUILES_CLIP: Clip = { webm: tuilesWebm, mp4: tuilesMp4, alt: TUILES_ALT, width: 1000, height: 770 };
+
+const DETACHER_ALT = 'Animation « Détacher une tuile » : on tire une tuile de conversation vers le haut puis vers la bande bleue au bord droit de l’écran ; elle devient une fenêtre à part, et le navigateur se décale pour lui laisser la place.';
+const DETACHER_CLIP: Clip = { webm: detacherWebm, mp4: detacherMp4, alt: DETACHER_ALT, width: 2112, height: 1320 };
+const GROUPER_ALT = 'Animation « Fenêtres détachées en groupe » : quatre tuiles sont détachées l’une après l’autre et se rangent en grille 2×2 à droite du navigateur ; on déplace tout le groupe d’un geste vers la gauche, on écarte deux fenêtres, le bouton « Ranger » les ramène à leur place dans le groupe, puis on dépose le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine.';
+const GROUPER_CLIP: Clip = { webm: grouperWebm, mp4: grouperMp4, alt: GROUPER_ALT, width: 2048, height: 858 };
 
 const GRID_MODE = 'Mode « Grille intégrée »';
 const GRID_TITLE = 'Tout dans un seul onglet';
@@ -172,6 +183,30 @@ export function TuilesMotion() {
         mode="Conversations en tuiles"
         title="Ouvrir, ranger, déplacer, fermer"
         text="Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic."
+      />
+    </div>
+  );
+}
+
+/** Suite de la section « Conversations en tuiles » : sortir les tuiles de la page, seules puis en groupe. */
+export function TuilesDetachMotion() {
+  return (
+    <div className="tmux-cards tuiles-detach">
+      <VideoCard
+        className="tmux-card--grid"
+        clip={DETACHER_CLIP}
+        poster={detacherPoster}
+        mode="Tuile détachée"
+        title="Une conversation dans sa propre fenêtre"
+        text="Tirez une tuile vers le haut, jusqu’à la bande bleue au bord de l’écran : elle devient une fenêtre à part. Le navigateur se décale pour lui laisser la place, sans jamais passer dessous."
+      />
+      <VideoCard
+        className="tmux-card--popups"
+        clip={GROUPER_CLIP}
+        poster={grouperPoster}
+        mode="Fenêtres détachées en groupe"
+        title="Détacher, déplacer, ranger, réintégrer"
+        text="Les fenêtres se rangent en grille à droite du navigateur. Déplacez-les toutes d’un seul geste, écartez-en quelques-unes, puis « Ranger » les remet en place. Déposez le groupe sur la zone « Réintégrer » : les tuiles reviennent dans la page, dans leur ordre d’origine."
       />
     </div>
   );
