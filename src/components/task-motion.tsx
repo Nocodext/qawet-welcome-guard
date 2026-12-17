@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { Play } from 'lucide-react';
 import { Dialog, DialogContent, DialogDescription, DialogTitle, DialogTrigger } from '@/components/ui/dialog';
 import webm from '@/assets/qawet-kchat-ktodos.webm';
@@ -48,55 +48,23 @@ const GRID_MODE = 'Mode « Grille intégrée »';
 const GRID_TITLE = 'Tout dans un seul onglet';
 const GRID_TEXT = 'kChat, Mail, Calendar et kDrive s’affichent côte à côte dans un onglet. Glissez une vue sur une autre pour échanger leurs places : si vous en fermez une, les autres prennent la place libérée.';
 
-type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string; preview?: boolean };
+type VideoCardProps = { clip: Clip; poster: string; mode: string; title: string; text: string; className: string };
 
-type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number; preview?: boolean };
+type PosterProps = { clip: Clip; poster: string; mode: string; title: string; text: string; alt?: string; posterWidth?: number; posterHeight?: number };
 
 /**
- * Image cliquable avec lecteur : au survol (souris ou clavier) l'aperçu muet joue en boucle sur l'image, il ne se charge qu'à ce moment-là ;
- * un clic ouvre la vidéo en grand dans une modale avec le lecteur natif. Sans survol (écran tactile) : image seule, puis modale.
+ * Image cliquable avec lecteur : image fixe et bouton lecture ; un clic ouvre la vidéo en grand dans une modale avec le lecteur natif.
  */
-function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, posterHeight, preview: withPreview = true }: PosterProps) {
-  const preview = useRef<HTMLVideoElement>(null);
-  const [armed, setArmed] = useState(false); // sources posées au premier survol seulement
-  const [live, setLive] = useState(false);
-
-  const start = () => {
-    if (!withPreview) return; // image sans aperçu au survol : seul le bouton lecture réagit
-    // Aperçu déclenché par le visiteur lui-même (survol) et interrompu dès que la souris sort : il reste permis même avec « réduire les animations »
-    // (rien ne démarre seul au défilement). La modale garde de toute façon les contrôles natifs.
-    setArmed(true);
-    setLive(true);
-  };
-  const stop = () => setLive(false);
-
-  useEffect(() => {
-    const video = preview.current;
-    if (!video) return;
-    if (live) void video.play().catch(() => undefined);
-    else { video.pause(); video.currentTime = 0; }
-  }, [live, armed]);
-
+function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, posterHeight }: PosterProps) {
   return (
-    <Dialog onOpenChange={(open) => { if (open) stop(); }}>
+    <Dialog>
       <DialogTrigger asChild>
         <button
           type="button"
           className="tmux-poster"
-          data-live={live ? '' : undefined}
           aria-label={`Lire la vidéo : ${title}`}
-          onPointerEnter={(e) => { if (e.pointerType === 'mouse') start(); }}
-          onPointerLeave={stop}
-          onFocus={(e) => { if (e.currentTarget.matches(':focus-visible')) start(); }}
-          onBlur={stop}
         >
           <img src={poster} width={posterWidth ?? clip.width} height={posterHeight ?? clip.height} loading="lazy" decoding="async" alt={alt ?? clip.alt} />
-          {armed && (
-            <video ref={preview} className="tmux-preview" width={clip.width} height={clip.height} muted loop playsInline preload="auto" aria-hidden="true" tabIndex={-1}>
-              <source src={clip.webm} type="video/webm" />
-              <source src={clip.mp4} type="video/mp4" />
-            </video>
-          )}
           <span className="tmux-play" aria-hidden="true"><Play size={28} fill="currentColor" /></span>
         </button>
       </DialogTrigger>
@@ -113,10 +81,10 @@ function VideoPoster({ clip, poster, mode, title, text, alt, posterWidth, poster
 }
 
 /** Carte à image fixe : rien ne bouge au défilement ; l'image ouvre le lecteur (voir VideoPoster), la légende la décrit. */
-function VideoCard({ clip, poster, mode, title, text, className, preview }: VideoCardProps) {
+function VideoCard({ clip, poster, mode, title, text, className }: VideoCardProps) {
   return (
     <figure className={`tmux-card ${className}`}>
-      <VideoPoster clip={clip} poster={poster} mode={mode} title={title} text={text} {...(preview === undefined ? {} : { preview })} />
+      <VideoPoster clip={clip} poster={poster} mode={mode} title={title} text={text} />
       <figcaption>
         <span className="tmux-card-mode">{mode}</span>
         <strong>{title}</strong>
@@ -189,7 +157,7 @@ export function TuilesRows({ lead }: { lead: { media: ReactNode; mode: string; t
     { key: 'capture', ...lead },
     ...TUILES_DEMOS.map((d) => ({
       key: d.title, mode: d.mode, title: d.title, text: d.text,
-      media: <VideoPoster clip={d.clip} poster={d.poster} preview={false} mode={d.mode} title={d.title} text={d.text} />,
+      media: <VideoPoster clip={d.clip} poster={d.poster} mode={d.mode} title={d.title} text={d.text} />,
     })),
   ];
   return (
@@ -217,7 +185,7 @@ export function MosaicPlayer() {
       poster={mosaic}
       posterWidth={1800}
       posterHeight={1326}
-      preview={false}
+     
       alt="Capture « Mosaïque kSuite » : kChat, Mail, Calendar et kDrive affichés en quatre tuiles dans un seul onglet du navigateur."
       mode={GRID_MODE}
       title={GRID_TITLE}
