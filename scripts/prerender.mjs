@@ -9,7 +9,7 @@ import { spawn } from 'node:child_process';
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { dirname, join } from 'node:path';
 
-const PAGES = ['/', '/privacy', '/support'];
+const PAGES = ['/', '/nouveautes', '/privacy', '/support'];
 const PORT = 8789;
 const server = '.output/server';
 const config = JSON.parse(await readFile(join(server, 'wrangler.json'), 'utf8'));
