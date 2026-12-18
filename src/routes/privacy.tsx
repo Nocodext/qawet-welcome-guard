@@ -21,7 +21,7 @@ function Privacy() {
     <p className="policy-notice">Document provisoire : les modalités de conservation, de synchronisation et d’exercice des droits restent à préciser par nocodext.studio.</p>
     <h2>Les données de l’extension</h2>
     <p>Qawet utilise votre session kSuite déjà ouverte pour accéder aux textes que vous sélectionnez dans kChat et aux tâches nécessaires aux fonctions que vous utilisez. Vos messages et tâches ne sont pas envoyés à un serveur de Qawet : les tâches restent dans kSuite, chez Infomaniak.</p>
-    <p>Les réglages et les liens entre tâches et messages sont conservés avec votre compte de navigateur. Les modalités précises de synchronisation, de suppression et de durée de conservation seront détaillées dans la politique définitive.</p>
+    <p>Les réglages, l’ordre, l’icône et la couleur de vos dossiers Mail, et les liens entre tâches et messages sont conservés avec votre compte de navigateur. Les modalités précises de synchronisation, de suppression et de durée de conservation seront détaillées dans la politique définitive.</p>
     <h2>Les nouveautés par e-mail</h2>
     <p>Le formulaire est destiné aux nouvelles fonctionnalités et aux nouvelles informations sur Qawet Premium, et non à une liste d’attente pour l’extension, déjà disponible. L’envoi est actuellement déconnecté. Lors de son activation, votre adresse e-mail sera transmise à Brevo avec votre consentement. Vous pourrez vous désinscrire à tout moment. Les conditions de conservation seront précisées avant l’activation.</p>
     <p>La protection contre les envois automatisés utilise un compteur temporaire associé à une empreinte de votre adresse réseau, sans stocker cette adresse en clair. Le compteur expire après une heure et est supprimé au prochain envoi au formulaire.</p>
@@ -39,7 +39,7 @@ function Privacy() {
       <h2>Privacy policy</h2>
       <p className="policy-notice">Provisional document: retention, synchronisation and rights procedures remain to be clarified by nocodext.studio.</p>
       <h2>Extension data</h2>
-      <p>Qawet uses your existing kSuite session to access selected kChat text and tasks needed for the features you use. Messages and tasks are not sent to a Qawet server. Tasks stay in kSuite, with Infomaniak. Settings and task-message links follow your browser account. Synchronisation, deletion and retention details will be clarified in the final policy.</p>
+      <p>Qawet uses your existing kSuite session to access selected kChat text and tasks needed for the features you use. Messages and tasks are not sent to a Qawet server. Tasks stay in kSuite, with Infomaniak. Settings, the order, icon and color of your Mail folders, and task-message links follow your browser account. Synchronisation, deletion and retention details will be clarified in the final policy.</p>
       <h2>Product updates by email</h2>
       <p>The form is for new features and Qawet Premium news, not a release waiting list. Email sending is currently disconnected. Once activated, your email address will be sent to Brevo with your consent. You may unsubscribe at any time; retention terms will be specified before activation.</p>
       <p>Anti-spam protection uses a temporary counter associated with a keyed network-address hash, without storing the raw address. Counters expire after one hour and are removed upon the next form submission.</p>
