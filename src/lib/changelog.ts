@@ -42,4 +42,4 @@ export const RELEASES: Release[] = [
   },
 ];
 
-export const LATEST_VERSION = RELEASES[0].version;
+export const LATEST_VERSION: string = RELEASES[0]?.version ?? '';
