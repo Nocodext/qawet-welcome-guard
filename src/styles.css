@@ -412,6 +412,36 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
 .policy h2 { font-size: 22px; margin-top: 32px; letter-spacing: -.02em; }
 .policy p { color: var(--muted-foreground); line-height: 1.9; font-size: 14px; }
 .policy a { color: var(--primary); }
+.policy.changelog { max-width: 1020px; }
+.changelog-top { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; flex-wrap: wrap; }
+.changelog-top h1 { margin: 10px 0 0; font-size: 56px; }
+.changelog-filter { display: inline-flex; padding: 4px; gap: 2px; border: 1px solid var(--border); border-radius: 999px; background: var(--secondary); }
+.changelog-filter button { padding: 8px 18px; border: 0; border-radius: 999px; background: transparent; color: var(--muted-foreground); font: inherit; font-size: 14px; font-weight: 600; cursor: pointer; transition: background .25s ease, color .25s ease, box-shadow .25s ease; }
+.changelog-filter button:hover { color: var(--foreground); }
+.changelog-filter button[aria-pressed="true"] { background: var(--background); color: var(--foreground); box-shadow: 0 1px 6px oklch(.28 .03 265 / .14); }
+.changelog-filter button:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.policy .changelog-intro { margin: 14px 0 0; font-size: 18px; }
+.release { margin-top: 56px; }
+.release-head { display: flex; align-items: center; gap: 16px; color: var(--muted-foreground); font-size: 16px; }
+.release-version { padding: 4px 14px; border-radius: 999px; background: var(--accent); color: var(--primary); font-weight: 700; font-size: 16px; }
+.policy .release h2 { margin: 14px 0 20px; font-size: 32px; line-height: 1.2; letter-spacing: -.03em; }
+.release-table { width: 100%; border-collapse: separate; border-spacing: 0; border: 1px solid var(--border); border-radius: 18px; overflow: hidden; background: var(--background); }
+.release-table th, .release-table td { padding: 20px 24px; border-top: 1px solid var(--border); text-align: left; vertical-align: top; }
+.release-table tr:first-child th, .release-table tr:first-child td { border-top: 0; }
+.release-table th { width: 250px; background: var(--secondary); border-right: 1px solid var(--border); font-weight: 600; }
+.release-table td { color: var(--muted-foreground); font-size: 16px; line-height: 1.75; }
+.release-area { display: block; color: var(--foreground); font-size: 16px; line-height: 1.3; margin-bottom: 9px; }
+.release-tag { display: inline-block; padding: 2px 11px; border-radius: 999px; font-size: 12px; font-weight: 700; letter-spacing: .02em; }
+.release-tag--nouveau { background: oklch(.62 .2 295 / .14); color: oklch(.5 .2 295); }
+.release-tag--mieux { background: color-mix(in oklab, var(--primary) 14%, transparent); color: var(--primary); }
+.release-tag--retire { background: color-mix(in oklab, var(--muted-foreground) 16%, transparent); color: var(--muted-foreground); }
+:root[data-theme="dark"] .release-tag--nouveau { color: oklch(.8 .13 295); }
+@media (max-width: 700px) {
+  .changelog-top h1 { font-size: 40px; }
+  .release-table, .release-table tbody, .release-table tr, .release-table th, .release-table td { display: block; width: auto; }
+  .release-table th { border-right: 0; padding-bottom: 12px; }
+  .release-table td { border-top: 0; padding-top: 14px; }
+}
 .policy-notice { background: var(--accent); padding: 15px 20px; border-left: 3px solid var(--primary); border-radius: 0 10px 10px 0; }
 .skip-link { position: fixed; top: -60px; left: 20px; z-index: 50; background: var(--background); padding: 10px; }
 .skip-link:focus { top: 10px; }
