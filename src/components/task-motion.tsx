@@ -207,6 +207,8 @@ export function IconesShot() {
       <VideoPoster
         clip={ICONES_CLIP}
         poster={iconesPoster}
+        posterWidth={1000}
+        posterHeight={880}
         mode="Dossiers Mail"
         title="Icône et couleur d’un dossier"
         text="Cliquez l’icône d’un dossier : choisissez une couleur et une icône, en contour ou en plein. Glissez ensuite le dossier où vous voulez."

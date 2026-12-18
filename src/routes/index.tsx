@@ -20,6 +20,7 @@ import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
 import { Steps } from "@/components/steps";
+import { ContactLink } from '@/components/contact-link';
 import dossiersGlisser from "@/assets/qawet-dossiers-glisser.png";
 import { IconesShot, MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
@@ -359,9 +360,9 @@ function Index() {
             </div>
             <p className="premium-note">
               En préparation.{" "}
-              <a href="mailto:contact@qawet.com">
-                Dites-nous ce qui vous serait utile. <ArrowUpRight size={12} className="inline" />
-              </a>
+              <ContactLink label="Dites-nous ce qui vous serait utile.">
+                {" "}<ArrowUpRight size={12} className="inline" />
+              </ContactLink>
             </p>
           </div>
         </section>

@@ -2,6 +2,7 @@ import { createFileRoute, Link } from '@tanstack/react-router';
 import { ArrowUpRight } from 'lucide-react';
 import { Header, Footer } from '@/components/qawet-shell';
 import { Button } from '@/components/ui/button';
+import { ContactLink } from '@/components/contact-link';
 
 // Page de support : adresse indiquée comme « URL d'assistance » dans la fiche du Chrome Web Store. Doit rester publique et répondre 200.
 const description = 'Aide et contact pour Qawet, l’extension qui complète kSuite : questions fréquentes, signaler un problème, nous écrire.';
@@ -14,14 +15,13 @@ export const Route = createFileRoute('/support')({
  component: Support,
 });
 
-const MAIL = 'mailto:contact@qawet.com?subject=Support%20Qawet';
 
 function Support() {
  return <><Header /><main id="contenu" className="container policy">
   <span className="kicker">Aide et contact</span>
   <h1>Support Qawet</h1>
   <p>Une question, un problème, une idée ? Écrivez-nous, nous répondons dès que possible.</p>
-  <p><Button asChild className="cta"><a href={MAIL}>Écrire au support <ArrowUpRight size={15} /></a></Button></p>
+  <p><Button asChild className="cta"><ContactLink subject="Support Qawet" label="Écrire au support"> <ArrowUpRight size={15} /></ContactLink></Button></p>
 
   <h2>Questions fréquentes</h2>
   <h3>Qawet ne s’affiche pas dans kSuite</h3>
@@ -45,7 +45,7 @@ function Support() {
   <section lang="en"><span className="kicker">English version</span>
    <h2>Qawet support</h2>
    <p>A question, a problem, an idea? Write to us and we will answer as soon as we can.</p>
-   <p><Button asChild className="cta"><a href={MAIL}>Contact support <ArrowUpRight size={15} /></a></Button></p>
+   <p><Button asChild className="cta"><ContactLink subject="Support Qawet" label="Contact support"> <ArrowUpRight size={15} /></ContactLink></Button></p>
    <h2>Frequently asked questions</h2>
    <h3>Qawet does not appear in kSuite</h3>
    <p>Qawet only acts on Infomaniak’s kSuite, kChat, Mail and Calendar pages, in Chrome. Make sure you are signed in to kSuite, then reload the page: pages that were already open must be reloaded after an installation or an update.</p>

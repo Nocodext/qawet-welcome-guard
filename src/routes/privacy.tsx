@@ -1,5 +1,6 @@
 import { createFileRoute } from '@tanstack/react-router';
 import { Header, Footer } from '@/components/qawet-shell';
+import { ContactLink } from '@/components/contact-link';
 
 const description = 'Confidentialité de Qawet : données de l’extension, nouveautés par e-mail et fonctionnement du site.';
 export const Route = createFileRoute('/privacy')({
@@ -33,7 +34,7 @@ function Privacy() {
     <p>Notre hébergeur définit un cookie strictement nécessaire. Il garantit que chaque page chargée provient de la même version du site. Il ne contient aucune information vous concernant et expire sous 7 jours.</p>
     <p>Les polices sont chargées depuis Google Fonts. Votre navigateur contacte Google pour récupérer ces fichiers, ce qui lui transmet notamment votre adresse IP et les informations techniques de la requête. Le bouton d’installation ouvre le Chrome Web Store : les règles de confidentialité de Google s’appliquent lorsque vous consultez cette page.</p>
     <h2>Contact et vos droits</h2>
-    <p>Aucun suivi publicitaire, aucune publicité, aucune revente de données. Pour une question ou une demande d’accès ou de suppression, écrivez à <a href="mailto:contact@qawet.com">contact@qawet.com</a>. Si vous nous écrivez, votre adresse e-mail et le contenu de votre message sont reçus par nocodext.studio et son service de messagerie pour traiter votre demande. L’identification légale du responsable du traitement et les modalités détaillées d’exercice des droits restent à compléter.</p>
+    <p>Aucun suivi publicitaire, aucune publicité, aucune revente de données. Pour une question ou une demande d’accès ou de suppression, écrivez à <ContactLink showAddress label="la page Support" />. Si vous nous écrivez, votre adresse e-mail et le contenu de votre message sont reçus par nocodext.studio et son service de messagerie pour traiter votre demande. L’identification légale du responsable du traitement et les modalités détaillées d’exercice des droits restent à compléter.</p>
     <hr className="my-12" />
     <section lang="en"><span className="kicker">English version</span>
       <h2>Privacy policy</h2>
@@ -51,7 +52,7 @@ function Privacy() {
       <p>Our hosting provider sets one strictly necessary cookie. It makes sure every page you load comes from the same version of the site. It holds no information about you and expires within 7 days.</p>
       <p>Fonts load from Google Fonts, sending Google your IP address and technical request information. The install button opens the Chrome Web Store, where Google’s privacy rules apply.</p>
       <h2>Contact and rights</h2>
-      <p>No advertising tracking, advertising or sale of personal data. For questions, access or deletion requests: <a href="mailto:contact@qawet.com">contact@qawet.com</a>. Your email address and message are received by nocodext.studio and its email service to handle your request. Controller identification and detailed rights procedures remain to be completed.</p>
+      <p>No advertising tracking, advertising or sale of personal data. For questions, access or deletion requests: <ContactLink showAddress label="the Support page" />. Your email address and message are received by nocodext.studio and its email service to handle your request. Controller identification and detailed rights procedures remain to be completed.</p>
     </section>
   </main><Footer /></>;
 }
