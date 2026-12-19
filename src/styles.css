@@ -541,3 +541,8 @@ h1 { max-width: 1060px; margin: 28px auto 24px; font-size: 66px; line-height: 1.
   /* Réduire les animations vise le mouvement, pas les fondus : on coupe les animations et les transitions de déplacement (transform), on garde celles de couleur, d'ombre et d'opacité pour qu'aucun effet ne soit brusque */
   * { animation: none !important; transition-property: color, background-color, border-color, box-shadow, text-shadow, opacity, fill, stroke !important; }
 }
+
+/* Renvois du journal des nouveautés vers la page d'accueil : la cible ne doit pas passer sous la barre du haut */
+main [id] { scroll-margin-top: 96px; }
+.release-see { white-space: nowrap; margin-left: 4px; font-size: .86em; color: var(--primary); text-decoration: none; opacity: .85; transition: opacity .3s ease; }
+.release-see:hover, .release-see:focus-visible { opacity: 1; text-decoration: underline; }

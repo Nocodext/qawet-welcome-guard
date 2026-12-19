@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { createFileRoute } from '@tanstack/react-router';
+import { createFileRoute, Link } from '@tanstack/react-router';
 import { Header, Footer } from '@/components/qawet-shell';
 import { RELEASES, type ChangeKind } from '@/lib/changelog';
 
@@ -48,7 +48,7 @@ function Nouveautes() {
       <table className="release-table"><tbody>
         {r.changes.map((c) => <tr key={c.text}>
           <th scope="row"><span className="release-area">{c.area}</span><span className={`release-tag release-tag--${c.kind}`}>{KIND[c.kind]}</span></th>
-          <td>{c.text}</td>
+          <td>{c.text}{c.anchor && <> <Link to="/" hash={c.anchor} className="release-see">Voir sur la page d’accueil <span aria-hidden="true">→</span></Link></>}</td>
         </tr>)}
       </tbody></table>
     </section>)}

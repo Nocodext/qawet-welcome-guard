@@ -250,7 +250,7 @@ function Index() {
               </p>
             </div>
             <div className="feature-grid feature-grid--pair">
-              <article className="feature-card">
+              <article className="feature-card" id="dossiers-reordonnables">
                 <div className="feature-icon">
                   <GripVertical size={20} />
                 </div>
@@ -276,7 +276,7 @@ function Index() {
                   </svg>
                 </div>
               </article>
-              <article className="feature-card">
+              <article className="feature-card" id="icones-dossiers">
                 <div className="feature-icon">
                   <Palette size={20} />
                 </div>

@@ -3,7 +3,8 @@
 // La première entrée donne le numéro de version affiché sur le site.
 
 export type ChangeKind = 'nouveau' | 'mieux' | 'retire';
-export type Change = { kind: ChangeKind; area: string; text: string };
+/** `anchor` : identifiant (id) de l'élément de la page d'accueil qui illustre cette ligne ; la ligne y renvoie. Absent : rien à montrer sur l'accueil. */
+export type Change = { kind: ChangeKind; area: string; text: string; anchor?: string };
 export type Release = { version: string; date: string; headline: string; changes: Change[] };
 
 export const RELEASES: Release[] = [
@@ -12,11 +13,11 @@ export const RELEASES: Release[] = [
     date: '2026-12-18',
     headline: 'Le choix d’icône devient presque automatique',
     changes: [
-      { kind: 'mieux', area: 'Dossiers Mail', text: 'Le sélecteur d’icônes propose d’emblée celles qui correspondent au nom du dossier : « Banque », « Assurances », « Formation »… Un bouton « Appliquer » valide et ferme le panneau.' },
-      { kind: 'mieux', area: 'Dossiers Mail', text: 'La recherche d’icônes comprend davantage de mots, et le pluriel ne la gêne plus.' },
-      { kind: 'mieux', area: 'Grille kSuite', text: 'Dans la grille, Calendar se charge sans erreur, et l’alerte « Opération interdite » n’apparaît plus.' },
-      { kind: 'mieux', area: 'Grille kSuite', text: 'La grille et les fenêtres groupées ont désormais leurs propres icônes, qu’on ne confond plus avec celles de kSuite.' },
-      { kind: 'retire', area: 'Fenêtres groupées', text: 'Le bouton « Détacher » disparaît : votre navigateur sait déjà sortir un onglet dans sa propre fenêtre. « Réintégrer » reste disponible dans les fenêtres groupées.' },
+      { kind: 'mieux', area: 'Dossiers Mail', text: 'Le sélecteur d’icônes propose d’emblée celles qui correspondent au nom du dossier : « Banque », « Assurances », « Formation »… Un bouton « Appliquer » valide et ferme le panneau.', anchor: 'icones-dossiers' },
+      { kind: 'mieux', area: 'Dossiers Mail', text: 'La recherche d’icônes comprend davantage de mots, et le pluriel ne la gêne plus.', anchor: 'icones-dossiers' },
+      { kind: 'mieux', area: 'Grille kSuite', text: 'Dans la grille, Calendar se charge sans erreur, et l’alerte « Opération interdite » n’apparaît plus.', anchor: 'tmux' },
+      { kind: 'mieux', area: 'Grille kSuite', text: 'La grille et les fenêtres groupées ont désormais leurs propres icônes, qu’on ne confond plus avec celles de kSuite.', anchor: 'tmux' },
+      { kind: 'retire', area: 'Fenêtres groupées', text: 'Le bouton « Détacher » disparaît : votre navigateur sait déjà sortir un onglet dans sa propre fenêtre. « Réintégrer » reste disponible dans les fenêtres groupées.', anchor: 'tuiles' },
     ],
   },
   {
@@ -24,8 +25,8 @@ export const RELEASES: Release[] = [
     date: '2026-12-18',
     headline: 'Une grille plus lisible et plus fiable',
     changes: [
-      { kind: 'mieux', area: 'Grille kSuite', text: 'Chaque carte de la grille reçoit un fin liseré argenté, visible sur tous les fonds, qui la détache de sa voisine.' },
-      { kind: 'mieux', area: 'Grille kSuite', text: 'Si la grille n’a pas pu s’ouvrir une fois, Qawet ne vous impose plus les fenêtres groupées ensuite : l’échec est oublié au redémarrage du navigateur ou de l’extension.' },
+      { kind: 'mieux', area: 'Grille kSuite', text: 'Chaque carte de la grille reçoit un fin liseré argenté, visible sur tous les fonds, qui la détache de sa voisine.', anchor: 'tmux' },
+      { kind: 'mieux', area: 'Grille kSuite', text: 'Si la grille n’a pas pu s’ouvrir une fois, Qawet ne vous impose plus les fenêtres groupées ensuite : l’échec est oublié au redémarrage du navigateur ou de l’extension.', anchor: 'tmux' },
     ],
   },
   {
@@ -33,11 +34,11 @@ export const RELEASES: Release[] = [
     date: '2026-12-17',
     headline: 'Des dossiers à votre couleur, des conversations qui restent à l’écran',
     changes: [
-      { kind: 'nouveau', area: 'Dossiers Mail', text: 'Icône et couleur pour chaque dossier Mail : cliquez l’icône d’un dossier, choisissez une couleur et une icône, en contour ou en plein. La ligne du dossier prend la teinte choisie.' },
-      { kind: 'nouveau', area: 'Fenêtres groupées', text: 'Vos conversations kChat dans de petites fenêtres groupées en grille : elles restent visibles quand vous travaillez ailleurs, et un clic remet chacune dans son app.' },
+      { kind: 'nouveau', area: 'Dossiers Mail', text: 'Icône et couleur pour chaque dossier Mail : cliquez l’icône d’un dossier, choisissez une couleur et une icône, en contour ou en plein. La ligne du dossier prend la teinte choisie.', anchor: 'icones-dossiers' },
+      { kind: 'nouveau', area: 'Fenêtres groupées', text: 'Vos conversations kChat dans de petites fenêtres groupées en grille : elles restent visibles quand vous travaillez ailleurs, et un clic remet chacune dans son app.', anchor: 'tuiles' },
       { kind: 'nouveau', area: 'Conversations', text: 'Une page « tmux » pour suivre plusieurs conversations à la fois, avec des onglets de groupes et les messages en temps réel.' },
-      { kind: 'mieux', area: 'Fenêtres groupées', text: 'Les fenêtres se placent toutes seules sans masquer votre navigateur, et un bouton « Ranger » les remet en ordre.' },
-      { kind: 'mieux', area: 'Tuiles', text: 'Les tuiles de conversation sont plus aérées et portent une ombre plus nette, pour les distinguer de la page.' },
+      { kind: 'mieux', area: 'Fenêtres groupées', text: 'Les fenêtres se placent toutes seules sans masquer votre navigateur, et un bouton « Ranger » les remet en ordre.', anchor: 'tuiles' },
+      { kind: 'mieux', area: 'Tuiles', text: 'Les tuiles de conversation sont plus aérées et portent une ombre plus nette, pour les distinguer de la page.', anchor: 'tuiles' },
     ],
   },
 ];
