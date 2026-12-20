@@ -15,7 +15,6 @@ import {
   ShieldCheck,
   Sparkles,
 } from "lucide-react";
-import { ZoomImage } from "@/components/zoom-image";
 import { KMark } from "@/components/k-mark";
 import { Button } from "@/components/ui/button";
 import { Header, Footer, NotifyButton } from "@/components/qawet-shell";
@@ -25,8 +24,6 @@ import dossiersGlisser from "@/assets/qawet-dossiers-glisser.png";
 import { IconesShot, MosaicPlayer, TaskMotion, TmuxMotion, TuilesRows } from "@/components/task-motion";
 import { WaitlistForm } from "@/components/waitlist-form";
 import { InstallButton } from "@/components/install-button";
-import tuilesCard from "@/assets/qawet-conversations-tuiles-card.webp";
-import tuilesFull from "@/assets/qawet-conversations-tuiles-full.webp";
 
 const description =
   "Qawet, c’est kSuite avec des superpouvoirs : kChat message → kTodos, conversations en tuiles et organisation sur mesure. Disponible sur le Chrome Web Store.";
@@ -154,32 +151,7 @@ function Index() {
                 vous suivez. Répondez à un collègue sans perdre le fil.
               </p>
             </div>
-            <TuilesRows
-              lead={{
-                mode: "Conversations en tuiles",
-                title: "Deux conversations par-dessus le canal",
-                text: "Un message direct s’ouvre en tuile, au-dessus de ce que vous lisez. Répondez, puis reprenez le fil du canal.",
-                media: (
-                  <ZoomImage
-                    className="tuiles-figure"
-                    title="Conversations en tuiles"
-                    description="Capture complète : le canal suivi, avec deux messages directs ouverts en petites fenêtres."
-                    fullSrc={tuilesFull}
-                    fullWidth={1067}
-                    fullHeight={1177}
-                    fullAlt="Capture complète « Conversations en tuiles » : le canal de discussion avec deux fenêtres de messages directs flottantes."
-                  >
-                    <img
-                      src={tuilesCard}
-                      width="1072"
-                      height="535"
-                      loading="lazy"
-                      alt="Capture « Conversations en tuiles » : deux fenêtres de messages directs flottantes au-dessus du canal que vous suivez."
-                    />
-                  </ZoomImage>
-                ),
-              }}
-            />
+            <TuilesRows />
           </div>
         </section>
 

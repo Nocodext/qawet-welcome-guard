@@ -149,7 +149,7 @@ export function TmuxMotion() {
 
 type TuilesDemo = { clip: Clip; poster: string; mode: string; title: string; text: string };
 const TUILES_DEMOS: TuilesDemo[] = [
-  { clip: TUILES_CLIP, poster: tuilesPoster, mode: 'Conversations en tuiles', title: 'Ouvrir, ranger, déplacer, fermer',
+  { clip: TUILES_CLIP, poster: tuilesPoster, mode: 'Conversations en tuiles', title: 'Deux conversations par-dessus le canal',
     text: 'Un clic sur un message direct l’ouvre en tuile. Réduisez-la en barre, déplacez-la où vous voulez sur la largeur de la page, changez le thème ou le comportement depuis le bouton Qawet, puis fermez-la d’un clic.' },
   { clip: DETACHER_CLIP, poster: detacherPoster, mode: 'Tuile détachée', title: 'Une conversation dans sa propre fenêtre',
     text: 'Tirez une tuile vers le haut, jusqu’à la bande bleue au bord de l’écran : elle devient une fenêtre à part. Le navigateur se décale pour lui laisser la place, sans jamais passer dessous.' },
@@ -158,9 +158,8 @@ const TUILES_DEMOS: TuilesDemo[] = [
 ];
 
 /** Section « Conversations en tuiles » : une ligne par visuel, image et texte alternés (image à gauche, puis à droite…). `lead` : la capture et sa légende. */
-export function TuilesRows({ lead }: { lead: { media: ReactNode; mode: string; title: string; text: string } }) {
+export function TuilesRows() {
   const rows: { key: string; media: ReactNode; mode: string; title: string; text: string }[] = [
-    { key: 'capture', ...lead },
     ...TUILES_DEMOS.map((d) => ({
       key: d.title, mode: d.mode, title: d.title, text: d.text,
       media: <VideoPoster clip={d.clip} poster={d.poster} mode={d.mode} title={d.title} text={d.text} />,
