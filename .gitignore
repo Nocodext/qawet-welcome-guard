@@ -33,3 +33,8 @@ dist-ssr
 
 # Netlify
 .netlify
+
+# Variables d'environnement locales (jamais versionnées ; modèle : .env.example)
+.env
+.env.*
+!.env.example
