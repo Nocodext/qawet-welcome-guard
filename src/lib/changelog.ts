@@ -9,15 +9,17 @@ export type Release = { version: string; date: string; headline: string; changes
 
 export const RELEASES: Release[] = [
   {
-    version: '0.4.0',
+    version: '0.4.1',
     date: '2026-12-23',
     headline: 'Du message au rendez-vous, sans quitter kChat',
     changes: [
       { kind: 'nouveau', area: 'Rendez-vous', text: 'Un message parle d’une réunion ? Sélectionnez le passage : Qawet repère la date et l’heure (« jeudi à 15 h », « demain entre 15 h et 17 h ») et vous propose le rendez-vous dans Calendar. Rien n’est créé sans votre accord : vous relisez, puis vous validez ou vous ignorez.', anchor: 'taches' },
-      { kind: 'nouveau', area: 'Rendez-vous', text: 'Plusieurs dates dans un même message : les propositions s’empilent en feuilles, une par rendez-vous. Une période (« du 5 au 6 janvier ») devient un rendez-vous sur la journée entière.', anchor: 'taches' },
-      { kind: 'nouveau', area: 'Rendez-vous', text: 'Chaque rendez-vous créé apparaît en pastille sur sa tâche : un clic rouvre sa fenêtre dans Calendar, et si vous le supprimez dans Calendar, la pastille disparaît d’elle-même.', anchor: 'taches' },
-      { kind: 'mieux', area: 'Dates', text: '« Demain », « jeudi » ou « dans dix minutes » se comptent depuis le jour où le message a été écrit, pas depuis aujourd’hui. « Entre 15 h et 17 h 40 » donne un rendez-vous qui commence à 15 h et se termine une heure après la dernière heure citée.', anchor: 'taches' },
-      { kind: 'mieux', area: 'Message → tâche', text: 'Le titre de la tâche est reformulé en note à soi-même, et une échéance repérée (« avant jeudi ») devient sa date limite. Un triple-clic sur le message suffit à lancer « Créer une tâche ».', anchor: 'taches' },
+      { kind: 'nouveau', area: 'Rendez-vous', text: 'Plusieurs dates dans un même message : les propositions s’empilent en feuilles, une par rendez-vous. Une période (« le 5-6 », le mois figurant dans le message) devient un rendez-vous sur la journée entière.', anchor: 'taches' },
+      { kind: 'nouveau', area: 'Rendez-vous', text: 'Chaque rendez-vous créé apparaît en pastille sur sa tâche : un clic rouvre sa fenêtre dans Calendar, et si vous le supprimez dans Calendar, la pastille disparaît d’elle-même. Si vous le déplacez dans Calendar, la pastille suit.', anchor: 'taches' },
+      { kind: 'mieux', area: 'Rendez-vous', text: 'Rouvrir un rendez-vous éloigné dans le temps est bien plus rapide : Calendar saute directement à la bonne date, sans changer de vue ni défiler semaine par semaine. Le bloc du rendez-vous vibre un instant pour qu’on le repère.', anchor: 'taches' },
+      { kind: 'mieux', area: 'Rendez-vous', text: 'Le résumé d’un rendez-vous se déplie un à la fois sous la tâche, avec une flèche au survol qui indique qu’un clic l’ouvre dans Calendar, et un indicateur de chargement pendant l’ouverture.', anchor: 'taches' },
+      { kind: 'mieux', area: 'Dates', text: '« Demain » ou « jeudi » se comptent depuis le jour où le message a été écrit, pas depuis aujourd’hui. « Entre 15 h et 17 h 40 » donne un rendez-vous qui commence à 15 h et se termine une heure après la dernière heure citée.', anchor: 'taches' },
+      { kind: 'mieux', area: 'Message → tâche', text: 'Le titre de la tâche est reformulé en note à soi-même, et une échéance repérée (« avant jeudi ») devient sa date limite.', anchor: 'taches' },
       { kind: 'nouveau', area: 'kTodos', text: 'kTodos se détache dans sa propre fenêtre, rangée contre le navigateur : vos tâches restent visibles pendant que vous travaillez ailleurs.', anchor: 'taches' },
       { kind: 'nouveau', area: 'kTodos', text: 'La recherche de tâches surligne le mot trouvé dans le titre et en cite un extrait de la description.', anchor: 'taches' },
       { kind: 'mieux', area: 'kTodos', text: 'Les échéances se colorent (rouge en retard, orange aujourd’hui ou demain, vert plus loin) et ouvrent Calendar à la bonne date.', anchor: 'taches' },
